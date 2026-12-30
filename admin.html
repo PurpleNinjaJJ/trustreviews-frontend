@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Admin · TrustReviews</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preload" href="/assets/media/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/c/panel.css?v=202611241622">
+</head>
+<body>
+<noscript><div class="cp-noscript">This page needs JavaScript. Turn it on for this site (or allow it in your script blocker) and reload.</div></noscript>
+<noscript><style>.cp-login-card input,.cp-login-card button{pointer-events:none;opacity:.55}</style></noscript>
+<div class="cp-login" data-login>
+  <form class="cp-login-card" data-login-form method="post" action="/admin" novalidate>
+    <img src="/assets/brand/logo.svg" width="34" height="25" alt="">
+    <h1>TrustReviews admin</h1>
+    <label>Username<input name="username" autocomplete="username" required></label>
+    <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+    <div class="cp-ts" data-ts></div>
+    <p class="cp-err" data-login-err role="alert"></p>
+    <button type="submit">Sign in</button>
+  </form>
+</div>
+
+<div class="cp-app" data-app hidden>
+  <aside class="cp-side">
+    <div class="cp-brand"><img src="/assets/brand/logo-dark.svg" width="30" height="22" alt=""><span>Admin</span></div>
+    <nav class="cp-nav" data-nav>
+      <button data-tab="overview" class="is-on">Overview</button>
+      <button data-tab="signups">Sign-ups</button>
+      <button data-tab="business">Business sign-ups <b data-count="bizpending"></b></button>
+      <button data-tab="reviews">Reviews <b data-count="revpending"></b></button>
+      <button data-tab="contacts">Contact tickets <b data-count="contactopen"></b></button>
+      <button data-tab="reports">Event reports <b data-count="reportopen"></b></button>
+      <button data-tab="forms">Form submissions <b data-count="formsnew"></b></button>
+      <button data-tab="businesses">Businesses</button>
+      <button data-tab="imported">Imported businesses</button>
+      <button data-tab="imports">Import reviews</button>
+      <button data-tab="profiles">Business badges</button>
+      <button data-tab="logins">Logins</button>
+      <button data-tab="stats">Site stats</button>
+      <button data-tab="admins" data-super-only hidden>Admins</button>
+    </nav>
+    <p class="cp-whoami" data-whoami></p>
+    <div class="cp-side-foot"><button data-refresh>Refresh</button><button data-logout>Sign out</button></div>
+  </aside>
+  <main class="cp-main">
+    <div class="cp-sdkbar"><a class="cp-sitebtn" href="https://www.trustreviews.io/developers/sdk" target="_blank" rel="noopener">Install the TrustReviews SDK</a><span class="cp-muted">Add review badges and events to your site.</span></div>
+    <header class="cp-top"><h1 data-title>Overview</h1><span class="cp-muted" data-updated></span></header>
+    <p class="cp-scope" data-scope hidden></p>
+
+    <section data-panel="overview">
+      <div class="cp-cards" data-cards></div>
+      <div class="cp-box"><div class="cp-box-h"><h2>Sign-ups per day</h2><span class="cp-muted">last 30 days</span></div><div class="cp-chart" data-chart-signups></div></div>
+      <div class="cp-grid2">
+        <div class="cp-box"><div class="cp-box-h"><h2>Latest sign-ups</h2></div><div data-latest></div></div>
+        <div class="cp-box"><div class="cp-box-h"><h2>Page views per day</h2><span class="cp-muted">last 30 days</span></div><div class="cp-chart" data-chart-views></div></div>
+      </div>
+    </section>
+
+    <section data-panel="signups" hidden>
+      <div class="cp-tools"><input type="search" placeholder="Search name, email, IP, country…" data-search="signups"><button data-csv="customer">Export CSV</button></div>
+      <div class="cp-table-wrap"><table class="cp-table" data-table="signups"></table></div>
+    </section>
+
+    <section data-panel="business" hidden>
+      <div class="cp-tools"><input type="search" placeholder="Search business, reg no, website, email…" data-search="business">
+        <select data-filter="business"><option value="">All statuses</option><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option></select>
+        <button data-csv="business">Export CSV</button></div>
+      <div class="cp-table-wrap"><table class="cp-table" data-table="business"></table></div>
+    </section>
+
+    <section data-panel="reviews" hidden>
+      <div class="cp-tools"><input type="search" placeholder="Search company, title, author…" data-search="reviews">
+        <select data-filter="reviews"><option value="held_for_check">Pending</option><option value="held">On hold</option><option value="published">Approved</option><option value="">All</option></select>
+        <button data-csv="reviews">Export CSV</button></div>
+      <div class="cp-table-wrap"><table class="cp-table" data-table="reviews"></table></div>
+    </section>
+
+    <section data-panel="contacts" hidden>
+      <div class="cp-tools"><input type="search" placeholder="Search ticket, name, email, message…" data-search="contacts"><button data-csv="contacts">Export CSV</button></div>
+      <div class="cp-table-wrap"><table class="cp-table" data-table="contacts"></table></div>
+    </section>
+
+    <section data-panel="reports" hidden>
+      <div class="cp-tools"><input type="search" placeholder="Search ticket, event, reason…" data-search="reports"><button data-csv="reports">Export CSV</button></div>
+      <div class="cp-table-wrap"><table class="cp-table" data-table="reports"></table></div>
+    </section>
+
+    <section data-panel="forms" hidden>
+      <p class="cp-muted cp-note">Every form on the site that is not a sign-up, review, contact ticket or event report: walkthrough requests from /businesses and the Google, Facebook and Apple sign-up / log-in buttons.</p>
+      <div class="cp-tools"><input type="search" placeholder="Search form, name, business, email, IP…" data-search="forms">
+        <select data-filter="forms"><option value="">All forms</option><option value="walkthrough">Walkthrough requests</option><option value="social">Social sign-in buttons</option></select>
+        <button data-csv="forms">Export CSV</button></div>
+      <div class="cp-table-wrap"><table class="cp-table" data-table="forms"></table></div>
+    </section>
+
+    <section data-panel="imports" hidden>
+      <p class="cp-muted cp-note">Add reviews by hand or from a CSV. Imported reviews show on the business's public page with an "Imported" label under them. Photos are resized and converted to WebP in your browser before upload (1 MB max after compression). Videos: MP4 or WebM, up to 50 MB.</p>
+      <div class="cp-box">
+        <div class="cp-box-h"><h2 data-imp-h>Add a review</h2><button class="cp-btn" type="button" data-imp-cancel hidden>Cancel edit</button></div>
+        <form class="cp-form" data-imp-form novalidate>
+          <label>Business<select name="company" data-company-select required></select></label>
+          <label>Reviewer name<input name="name" maxlength="80" required></label>
+          <label>Location <i>optional</i><input name="location" maxlength="60" placeholder="e.g. London"></label>
+          <label>Rating<select name="rating"><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select></label>
+          <label>Experience date<input name="date" type="date" required></label>
+          <label>Imported from <i>optional</i><select name="source" data-source-select><option value="">Not set (label reads "Imported")</option></select></label>
+          <label class="cp-span" data-source-other hidden>Site name<input name="sourceLabel" maxlength="40" placeholder="e.g. Checkatrade"></label>
+          <label class="cp-span">Title <i>optional</i><input name="title" maxlength="120"></label>
+          <label class="cp-span">Review text<textarea name="body" rows="5" maxlength="4000" required></textarea></label>
+          <div class="cp-span cp-upl">
+            <div><span class="cp-lbl">Reviewer photo <i>optional</i></span><div class="cp-thumbs" data-thumbs="photo"></div><label class="cp-btn cp-file">Upload photo<input type="file" accept="image/jpeg,image/png,image/webp" data-upload="photo" hidden></label></div>
+            <div><span class="cp-lbl">Review photos <i>optional, up to 4</i></span><div class="cp-thumbs" data-thumbs="photos"></div><label class="cp-btn cp-file">Add photos<input type="file" accept="image/jpeg,image/png,image/webp" multiple data-upload="photos" hidden></label></div>
+          </div>
+          <div class="cp-span cp-video"><span class="cp-lbl">Review video <i data-video-limit>MP4 or WebM, up to 50 MB</i></span><div class="cp-video-box" data-video-box></div><div class="cp-actions"><label class="cp-btn cp-file">Upload video<input type="file" accept="video/mp4,video/webm" data-upload-video hidden></label><span class="cp-muted" data-video-prog role="status"></span></div></div>
+          <fieldset class="cp-span cp-badges" data-badge-set="review"><legend>Badges on this review</legend></fieldset>
+          <p class="cp-span cp-muted cp-note">The "Imported" label (or "Imported from …") is always shown under imported reviews. Badges appear next to it, they don't replace it.</p>
+          <label>Status<select name="status"><option value="published">Published</option><option value="hidden">Hidden</option></select></label>
+          <div class="cp-span cp-actions"><button class="cp-btn ok" type="submit" data-imp-submit>Add review</button><span class="cp-err" data-imp-err role="alert"></span><span class="cp-ok" data-imp-ok role="status"></span></div>
+        </form>
+      </div>
+      <div class="cp-box">
+        <div class="cp-box-h"><h2>Bulk import (CSV)</h2><span class="cp-muted">up to 300 rows</span></div>
+        <p class="cp-muted cp-note">Columns: <span class="mono">name, rating, title, body, date, imported_from, location, badges</span> (<span class="mono">source</span> works as well as <span class="mono">imported_from</span>; use Google, Facebook, Yelp, Amazon, App Store, Google Play, Feefo, Reviews.io or any other site name). <span class="mono">name, rating, body</span> and <span class="mono">date</span> (YYYY-MM-DD) are required. Badges are separated by <span class="mono">;</span>, for example <span class="mono">verified;verified_purchase;kyc;linkedin</span>. If any row has a problem nothing is imported.</p>
+        <div class="cp-tools"><select data-csv-company></select><select data-csv-status><option value="published">Publish</option><option value="hidden">Import as hidden</option></select><label class="cp-btn cp-file">Choose CSV file<input type="file" accept=".csv,text/csv" data-csv-file hidden></label></div>
+        <textarea class="cp-csv" rows="5" data-csv-text placeholder="name,rating,title,body,date,imported_from,location,badges"></textarea>
+        <div class="cp-actions"><button class="cp-btn" type="button" data-csv-check>Check</button><button class="cp-btn ok" type="button" data-csv-go>Import</button><span class="cp-err" data-csv-err role="alert"></span><span class="cp-ok" data-csv-ok role="status"></span></div>
+        <ul class="cp-errlist" data-csv-errors></ul>
+      </div>
+      <div class="cp-tools"><select data-imp-filter><option value="">All businesses</option></select></div>
+      <div class="cp-table-wrap"><table class="cp-table" data-imp-table></table></div>
+    </section>
+
+    <section data-panel="profiles" hidden>
+      <p class="cp-muted cp-note">Badges and logo for a business profile. They show under the business name on its public page. Only Total Car Check, Monzo and Tesco have public pages today; settings for other businesses are saved for later.</p>
+      <div class="cp-box">
+        <div class="cp-tools"><select data-prof-company></select><a class="cp-btn" data-prof-view target="_blank" rel="noopener" hidden>View public page</a></div>
+        <div class="cp-prof">
+          <div><span class="cp-lbl">Logo</span><div class="cp-thumbs" data-thumbs="logo"></div><label class="cp-btn cp-file">Upload logo<input type="file" accept="image/jpeg,image/png,image/webp" data-upload="logo" hidden></label></div>
+          <fieldset class="cp-badges" data-badge-set="profile"><legend>Business badges</legend></fieldset>
+        </div>
+        <div class="cp-form cp-prof-sa" data-prof-sa></div>
+        <div class="cp-actions"><button class="cp-btn ok" type="button" data-prof-save>Save badges, logo and ScamAdviser</button><span class="cp-err" data-prof-err role="alert"></span><span class="cp-ok" data-prof-ok role="status"></span></div>
+      </div>
+    </section>
+
+    <section data-panel="logins" hidden>
+      <div class="cp-tools"><input type="search" placeholder="Search email, IP, country…" data-search="logins">
+        <select data-filter="logins"><option value="">All attempts</option><option value="ok">Successful</option><option value="failed">Failed</option></select>
+        <button data-csv="logins">Export CSV</button></div>
+      <div class="cp-table-wrap"><table class="cp-table" data-table="logins"></table></div>
+    </section>
+
+    <section data-panel="businesses" hidden>
+      <div class="cp-card">
+        <div class="cp-card-head"><h2 data-bz-title>Add business</h2><button class="cp-btn" type="button" data-bz-new hidden>Add another business</button></div>
+        <p class="cp-muted">Create a public review page for a business that isn't on TrustReviews yet. If the domain is already listed you'll be shown that business instead.</p>
+        <form class="cp-form" data-bz-form novalidate>
+          <label>Business name<input name="name" maxlength="80" required placeholder="e.g. Test Bakery Ltd"></label>
+          <label>Domain<input name="domain" maxlength="120" required placeholder="example.co.uk" spellcheck="false" autocapitalize="off"></label>
+          <label>Website URL <i>optional, defaults to the domain</i><input name="website" maxlength="200" placeholder="https://example.co.uk/" spellcheck="false" autocapitalize="off"></label>
+          <label>Category <i>optional</i><input name="category" maxlength="60" placeholder="e.g. Bakery"></label>
+          <label>Location <i>optional</i><input name="location" maxlength="80" placeholder="e.g. Leeds, UK"></label>
+          <label>Status<select name="status"><option value="published">Published (public page live)</option><option value="draft">Draft (hidden)</option></select></label>
+          <label class="cp-span">Short description <i>optional, up to 600 characters</i><textarea name="description" rows="3" maxlength="600"></textarea></label>
+          <div><span class="cp-lbl">Logo <i>square works best, WebP, max 1 MB</i></span><div class="cp-thumbs" data-bz-thumb="logo"></div><label class="cp-btn cp-file">Upload logo<input type="file" accept="image/jpeg,image/png,image/webp" data-bz-up="logo" hidden></label></div>
+          <div><span class="cp-lbl">Cover image <i>optional, wide</i></span><div class="cp-thumbs" data-bz-thumb="cover"></div><label class="cp-btn cp-file">Upload cover<input type="file" accept="image/jpeg,image/png,image/webp" data-bz-up="cover" hidden></label></div>
+          <div class="cp-span" data-bz-sa></div>
+          <div class="cp-span" data-bz-admins-wrap hidden><span class="cp-lbl">Admins who manage it <i>main admin only</i></span><div class="cp-domains" data-bz-admins></div></div>
+          <div class="cp-span cp-actions"><button class="cp-btn ok" type="submit" data-bz-submit>Create business</button><button class="cp-btn" type="button" data-bz-cancel hidden>Cancel edit</button><span class="cp-err" data-bz-err role="alert"></span><span class="cp-ok" data-bz-ok role="status"></span></div>
+        </form>
+        <div class="cp-dup" data-bz-dup hidden></div>
+      </div>
+      <div class="cp-table-wrap"><table class="cp-table" data-bz-table></table></div>
+    </section>
+
+    <section data-panel="imported" hidden>
+      <p class="cp-muted cp-note">Businesses and reviews from the bulk import (stored in the reviews database). Search a business to hide, publish, delete, reply to or add badges to its reviews. Each one shows "Imported" on the public page.</p>
+      <div class="cp-box">
+        <div class="cp-tools"><input type="search" placeholder="Search name or domain…" data-d1-q><span class="cp-muted" data-d1-totals></span></div>
+        <div class="cp-table-wrap"><table class="cp-table" data-d1-biz></table></div>
+      </div>
+      <div class="cp-box" data-d1-revbox hidden>
+        <div class="cp-box-h"><h2 data-d1-h></h2><div class="cp-tools"><select data-d1-status><option value="">Published and hidden</option><option value="published">Published</option><option value="hidden">Hidden</option></select><a class="cp-btn" data-d1-view target="_blank" rel="noopener">View page</a><button class="cp-btn" type="button" data-d1-prof>Badges, logo &amp; ScamAdviser</button></div></div>
+        <div class="cp-table-wrap"><table class="cp-table" data-d1-rev></table></div>
+        <div class="cp-actions" data-d1-pager></div>
+      </div>
+    </section>
+
+    <section data-panel="admins" hidden>
+      <div class="cp-card">
+        <h2>Create an admin</h2>
+        <p class="cp-muted">They sign in at /admin with their own username and password, and only see the businesses you tick here: their reviews, imports, replies, media and badges. They can't see sign-ups, tickets, form submissions, logins, stats or this tab.</p>
+        <form class="cp-form" data-adm-form novalidate>
+          <label>Username<input name="username" maxlength="32" autocomplete="off" spellcheck="false" placeholder="e.g. monzo-team" required></label>
+          <label>Password <i>leave empty to generate a strong one</i><input name="password" type="text" maxlength="200" autocomplete="new-password" spellcheck="false"></label>
+          <div class="cp-span"><span class="cp-lbl">Businesses they can manage</span><input class="cp-adm-filter" type="search" placeholder="Filter by name or domain" data-adm-filter><div class="cp-domains" data-adm-domains></div></div>
+          <div class="cp-span cp-actions"><button class="cp-btn ok" type="submit">Create admin</button><span class="cp-err" data-adm-err role="alert"></span></div>
+        </form>
+        <div class="cp-secret" data-adm-secret hidden></div>
+      </div>
+      <div class="cp-table-wrap"><table class="cp-table" data-adm-table></table></div>
+    </section>
+
+    <section data-panel="stats" hidden>
+      <div class="cp-cards" data-stat-cards></div>
+      <div class="cp-box"><div class="cp-box-h"><h2>Page views per day</h2><span class="cp-muted">first-party beacon, no cookies</span></div><div class="cp-chart" data-chart-views2></div></div>
+      <div class="cp-grid3">
+        <div class="cp-box"><div class="cp-box-h"><h2>Top pages</h2></div><div data-top="pv"></div></div>
+        <div class="cp-box"><div class="cp-box-h"><h2>Top referrers</h2></div><div data-top="ref"></div></div>
+        <div class="cp-box"><div class="cp-box-h"><h2>Top countries</h2></div><div data-top="cc"></div></div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="cp-drawer" data-drawer hidden><div class="cp-drawer-card" role="dialog" aria-modal="true" aria-labelledby="cp-dr-h"><button class="cp-x" data-close aria-label="Close">×</button><div data-drawer-body></div></div></div>
+<script src="/assets/c/panel.js?v=202611241622"></script>
+<script src="/assets/c/imports.js?v=202611241622"></script>
+<script src="/assets/c/admins.js?v=202611241622"></script>
+<script src="/assets/c/scamadviser.js?v=202611241622"></script><script src="/assets/c/imported.js?v=202611241622"></script><script src="/assets/c/businesses.js?v=202611241622"></script>
+</body>
+</html>

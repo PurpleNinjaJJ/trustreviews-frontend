@@ -1,0 +1,95 @@
+# trustreviews.io robots.txt
+# Web archives and archive crawlers are not allowed to crawl or store any part of this site.
+
+User-agent: ia_archiver
+Disallow: /
+
+User-agent: ia_archiver-web.archive.org
+Disallow: /
+
+User-agent: archive.org_bot
+Disallow: /
+
+User-agent: archive.org
+Disallow: /
+
+User-agent: Wayback Machine
+Disallow: /
+
+User-agent: special_archiver
+Disallow: /
+
+User-agent: Archive-It
+Disallow: /
+
+User-agent: archive-it
+Disallow: /
+
+User-agent: heritrix
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: archive.is
+Disallow: /
+
+User-agent: ArchiveTeam
+Disallow: /
+
+User-agent: ArchiveBot
+Disallow: /
+
+User-agent: Arquivo-web-crawler
+Disallow: /
+
+User-agent: Webrecorder
+Disallow: /
+
+User-agent: Screaming Frog SEO Spider
+Disallow: /
+
+User-agent: HTTrack
+Disallow: /
+
+User-agent: wget
+Disallow: /
+
+User-agent: Teleport
+Disallow: /
+
+User-agent: WebCopier
+Disallow: /
+
+User-agent: WebZIP
+Disallow: /
+
+User-agent: Offline Explorer
+Disallow: /
+
+# AI crawlers: allowed, but slowly (one page every 10 s) and without the star-filter / sort duplicates of each business page.
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Bytespider
+User-agent: DeepSeekBot
+User-agent: Amazonbot
+User-agent: meta-externalagent
+Crawl-delay: 10
+Disallow: /admin
+Disallow: /api/
+Disallow: /*?*stars=
+Disallow: /*?*sort=
+
+# Everyone else (normal search engines) may crawl, except private areas and duplicate filter/sort views.
+User-agent: *
+Crawl-delay: 2
+Disallow: /admin
+Disallow: /api/
+Disallow: /*?*stars=
+Disallow: /*?*sort=
+
+Sitemap: https://trustreviews.io/sitemap.xml

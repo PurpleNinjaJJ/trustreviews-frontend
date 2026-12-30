@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<meta content="#0c3035" name="theme-color"/>
+<link as="font" crossorigin="" href="assets/media/fonts/inter-latin.woff2" rel="preload" type="font/woff2"/>
+<title>Developers · TrustReviews</title>
+<meta content="TrustReviews API for businesses: reviews, invitations, imports, webhooks and TrustReview Events." name="description"/>
+<link href="assets/img/favicon.svg" rel="icon" type="image/svg+xml"/><link href="favicon.ico" rel="icon" sizes="48x48"/><link href="favicon-32.png" rel="icon" sizes="32x32" type="image/png"/><link href="apple-touch-icon.png" rel="apple-touch-icon"/><link href="site.webmanifest" rel="manifest"/><meta content="#0c3035" name="theme-color"/>
+<link href="assets/site.css?v=202611241622" rel="stylesheet"/><!-- Cookie consent --><link rel="stylesheet" href="/assets/cookieconsent/cookieconsent.css?v=202611241622"><link rel="stylesheet" href="/assets/cookieconsent/cc-theme.css?v=202611241622"><link href="assets/auth-modal.css?v=202611241622" rel="stylesheet"/>
+</head>
+<body class="v2 page-dev">
+<a class="skip" href="developers#main">Skip to content</a>
+<header class="mast"><div class="wrap mast-bar">
+<a aria-label="TrustReviews.io home" class="brand" href="index.html">
+<img alt="" class="brand-mark" height="25" src="assets/brand/logo.svg" width="34"/>
+<span class="brand-name">TrustReviews<span class="brand-tld">.io</span></span>
+</a>
+<nav aria-label="Primary" class="site-nav" data-nav="" id="site-nav">
+<div class="nav-head"><a aria-label="TrustReviews.io home" class="brand" href="index.html">
+<img alt="" class="brand-mark" height="25" src="assets/brand/logo.svg" width="34"/>
+<span class="brand-name">TrustReviews<span class="brand-tld">.io</span></span>
+</a><button aria-label="Close menu" class="nav-close" data-nav-close="" type="button"><img alt="" height="18" src="assets/media/icons/close.svg" width="18"/></button></div>
+<ul>
+<li><a href="index.html">For you</a></li>
+<li><a href="businesses.html">For businesses</a></li>
+<li><a href="pricing.html">Pricing</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="support.html">Support</a></li>
+<li><a aria-current="page" href="developers.html">Developers</a></li>
+</ul>
+<button class="mast-login nav-login" data-join="" type="button">Log in</button>
+<a class="btn btn-mint nav-cta-mobile" href="index.html#site-q">Write a review</a>
+</nav>
+<div class="mast-actions">
+<button class="mast-login" data-join="" type="button">Log in</button>
+<a class="btn btn-mint btn-sm" href="index.html#site-q">Write a review</a>
+<a aria-label="Search a website" class="mast-search" href="index.html#site-q"><img alt="" height="17" src="assets/media/icons/search.svg" width="16"/></a>
+<button aria-controls="site-nav" aria-expanded="false" aria-label="Menu" class="nav-toggle" data-nav-toggle="" type="button"><span></span><span></span><span></span></button>
+</div>
+</div></header>
+
+<main id="main"><section class="dv-hero"><div class="wrap"><p class="eyebrow">Developers</p><h1>Build on TrustReviews.</h1><p class="dv-hero-p">Read and reply to reviews, send invitations, import reviews, and show verified customer activity on your site with TrustReview Events. The API is part of the Premium plan ($129/mo).</p><div class="dv-hero-actions"><a class="btn btn-mint" href="developers/api">API reference</a><a class="rw-link dv-hero-link" href="developers/api#events">TrustReview Events docs</a></div></div></section><section class="dv-sec"><div class="wrap dv-cards"><a class="dv-card" href="developers/api#get-reviews"><h3>Reviews & replies</h3><p>List reviews with filters, fetch one, and post public replies.</p><span class="dv-card-go">Read more →</span></a><a class="dv-card" href="developers/api#post-invitations"><h3>Invitations & imports</h3><p>Invite customers after an order and bring in reviews from Google, Facebook or other review sites.</p><span class="dv-card-go">Read more →</span></a><a class="dv-card" href="developers/api#events"><h3>TrustReview Events</h3><p>Send purchases and other events to show as verified notices in the bottom-left corner of your site.</p><span class="dv-card-go">Read more →</span></a><a class="dv-card" href="developers/api#post-webhooks"><h3>Webhooks</h3><p>Get told when a review is published, held or replied to.</p><span class="dv-card-go">Read more →</span></a><a class="dv-card" href="developers/sdk"><h3>trustreviews.js</h3><p>Frontend SDK: 20 review badge styles, event notices, a playground and an event simulator.</p><span class="dv-card-go">Read more →</span></a></div></section><section class="dv-sec dv-guide"><div class="wrap dv-guide-grid"><div class="dv-guide-main"><h2 id="getting-started">Getting started</h2><ol class="dv-steps"><li>Upgrade to <a href="pricing.html">Premium</a>.</li><li>Create an API key in the business dashboard (coming soon).</li><li>Call the API at the base URL below with the key as a Bearer token.</li></ol><h2 id="auth">Authentication</h2><p>Send your key in the <code>Authorization</code> header: <code>Authorization: Bearer YOUR_API_KEY</code>. Keep keys on your server and never put them in browser code. Base URL: <code>https://trustreviews.io/api/v2/</code></p><p class="dv-callout"><strong>Status:</strong> API keys aren’t issued yet, so every endpoint currently answers <code>401 unauthorized</code>.</p><h2 id="limits">Rate limits</h2><p>Requests are rate limited per API key. If you go over, you get <code>429 rate_limited</code> with a <code>Retry-After</code> header. Back off and retry. Batch endpoints have their own size limit.</p><h2 id="errors">Errors</h2><p>Every error returns JSON with <code>error.code</code>, <code>error.message</code> and <code>error.status</code>. Common codes: <code>unauthorized</code> (401), <code>plan_required</code> (403), <code>not_found</code> (404), <code>validation_failed</code> (422) and <code>rate_limited</code> (429).</p><h2 id="versioning">Versioning</h2><p>The version is in the path (<code>/api/v2</code>). We add fields without a new version, so ignore fields you don’t know. Breaking changes get a new version and advance notice.</p><h2 id="sdks">SDKs</h2><p>For the browser, use <a href="developers/sdk">trustreviews.js</a>, our frontend SDK for review badges and event notices. Server SDKs for JavaScript, Python and PHP are coming soon. Until then, any HTTP client works.</p><h2 id="events-guide">TrustReview Events guide</h2><p>The quickest way to send and show events is <a href="developers/sdk#send">trustreviews.js</a>: <code>TrustReviews.track("purchase", {...})</code> sends an event and <code>TrustReviews.events.start()</code> shows them. The details below are for sending from your own server.</p><p>Send every event you want shown, like a purchase, to <a href="developers/api#events"><code>POST /api/v2/events</code></a>. We screen each one with TrustEvent™, then show it as a small notice in the bottom-left corner of your site, like “Sarah K. from London purchased Pro Plan 3 mins ago”. Each notice links to a public page on our domain where anyone can check it: the <code>verify_url</code> in the response. <a href="verify/event/example">See a sample verify page</a>.</p><h3>Hash the user ID</h3><p>Never send your raw user ID. Send <code>sha256(salt + user_id)</code> as hex, using the per-account salt shown in your dashboard. Use the same hash later to delete a customer’s events.</p><div class="dv-code" data-dv-tabs=""><div class="dv-code-bar"><div role="tablist" aria-label="Language"><button type="button" role="tab" class="dv-tab is-on" aria-selected="true" data-tab="js">JavaScript</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="python">Python</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="php">PHP</button></div><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane" data-pane="js"><pre class="dv-pre"><code class="lang-js">import { createHash } from "node:crypto";
+
+// Per-account salt from your TrustReviews dashboard. Keep it secret.
+const SALT = process.env.TRUSTREVIEWS_SALT;
+const idHash = createHash("sha256").update(SALT + String(userId)).digest("hex");</code></pre></div><div class="dv-pane" data-pane="python" hidden><pre class="dv-pre"><code class="lang-python">import hashlib, os
+
+SALT = os.environ["TRUSTREVIEWS_SALT"]  # per-account salt from your dashboard
+id_hash = hashlib.sha256((SALT + str(user_id)).encode("utf-8")).hexdigest()</code></pre></div><div class="dv-pane" data-pane="php" hidden><pre class="dv-pre"><code class="lang-php">&lt;?php
+$salt = getenv("TRUSTREVIEWS_SALT"); // per-account salt from your dashboard
+$idHash = hash("sha256", $salt . (string) $userId);</code></pre></div></div><h3>Mask the IP address</h3><p>Send IPv4 with the last block removed (<code>123.123.123.xxx</code>) and IPv6 cut to /48. Never send a full IP address. We only use it to estimate a city when you don’t send one.</p><div class="dv-code" data-dv-tabs=""><div class="dv-code-bar"><div role="tablist" aria-label="Language"><button type="button" role="tab" class="dv-tab is-on" aria-selected="true" data-tab="js">JavaScript</button></div><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane" data-pane="js"><pre class="dv-pre"><code class="lang-js">// Keep only the network part of the IP before sending it.
+function maskIp(ip) {
+  if (ip.includes(".")) return ip.split(".").slice(0, 3).join(".") + ".xxx"; // 123.123.123.xxx
+  return ip.split(":").slice(0, 3).join(":") + "::/48";                       // IPv6 → /48
+}</code></pre></div></div><h3>Add the notice script</h3><p>Add the script once to every page where notices should appear. Position, theme and frequency come from <a href="developers/api#get-events-settings">notice settings</a>.</p><div class="dv-code" data-dv-tabs=""><div class="dv-code-bar"><div role="tablist" aria-label="Language"><button type="button" role="tab" class="dv-tab is-on" aria-selected="true" data-tab="html">HTML</button></div><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane" data-pane="html"><pre class="dv-pre"><code class="lang-html">&lt;!-- TrustReview Events: add once, before &lt;/body&gt; --&gt;
+&lt;script src="https://trustreviews.io/widget/events.js"
+        data-business="biz_31x9" async&gt;&lt;/script&gt;</code></pre></div></div><h3 id="privacy">Privacy and consent</h3><ul class="dv-list"><li>You are the data controller for the customer data you send. We process it to show and verify notices.</li><li>Only send events for customers who agreed to be shown, and set <code>consent.consent_given</code> to <code>true</code>. Events without consent are rejected.</li><li>Send masked IPs only. Photos are optional.</li><li>Honour erasure requests with <code>DELETE /events/{id}</code> or <code>DELETE /events/by-user/{id_hash}</code>.</li></ul></div><aside class="dv-guide-side"><div class="dv-side-card"><h3>On this page</h3><ul><li><a href="developers#getting-started">Getting started</a></li><li><a href="developers#auth">Authentication</a></li><li><a href="developers#limits">Rate limits</a></li><li><a href="developers#errors">Errors</a></li><li><a href="developers#versioning">Versioning</a></li><li><a href="developers#sdks">SDKs</a></li><li><a href="developers#events-guide">TrustReview Events</a></li><li><a href="developers#privacy">Privacy and consent</a></li></ul><a class="btn" href="developers/api">Open API reference</a></div></aside></div></section></main>
+<footer class="colophon"><div class="wrap">
+<div class="foot-top">
+<div class="foot-brand">
+<a aria-label="TrustReviews.io home" class="brand" href="index.html">
+<img alt="" class="brand-mark" height="25" src="assets/brand/logo-dark.svg" width="34"/>
+<span class="brand-name">TrustReviews<span class="brand-tld">.io</span></span>
+</a>
+<p class="foot-tag">In a world of AI, trust matters the most. Know who's behind the review.</p>
+</div>
+<div class="foot-grid">
+<nav aria-label="About"><h2>About</h2><a href="about.html">About us</a><a href="support.html">Customer support</a><a href="support.html#contact">Contact us</a><a href="contact.html">Office address</a><a href="index.html#how">How TrustReviews works</a></nav>
+<nav aria-label="Read"><h2>Read</h2><a href="index.html">For you</a><a href="reviews.html">Total Car Check</a><a href="monzo.html">Monzo</a><a href="tesco.html">Tesco</a></nav>
+<nav aria-label="Businesses"><h2>Businesses</h2><a href="businesses.html">For businesses</a><a href="pricing.html">Plans and pricing</a><a href="businesses.html#demo">Request a walkthrough</a><a href="developers.html">Developers</a><a href="developers/api.html">API reference</a></nav>
+<div><h2>Registered in</h2><p>United Kingdom</p></div>
+</div>
+</div>
+<p class="foot-note">TRUSTREVIEWS LTD, company number 13324217. Registered office: International House, The Mclaren Building, 46 The Priory Queensway, Birmingham, United Kingdom, B4 7LR.</p>
+<div class="foot-bottom">
+<p class="foot-copy">© 2026 TRUSTREVIEWS LTD. All rights reserved.</p>
+<nav aria-label="Legal" class="foot-legal"><a href="privacy.html">Privacy</a><a href="#cookie-settings" data-cc-settings>Cookie settings</a><a href="terms.html">Terms</a><a href="about.html">About</a><a href="https://find-and-update.company-information.service.gov.uk/company/13324217">Companies House</a></nav>
+</div>
+</div></footer>
+<script src="assets/site.js?v=202611241622"></script><script src="assets/auth-modal.js?v=202611241622"></script><script src="assets/forms.js?v=202611241622"></script><script src="assets/write-review.js?v=202611241622"></script>
+<script src="assets/dev.js?v=202611241622"></script><script defer src="/assets/cookieconsent/cookieconsent.umd.js?v=202611241622"></script><script defer src="/assets/cookieconsent/cc-config.js?v=202611241622"></script></body>
+</html>

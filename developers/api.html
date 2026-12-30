@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<base href="/"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<meta content="#0c3035" name="theme-color"/>
+<link as="font" crossorigin="" href="assets/media/fonts/inter-latin.woff2" rel="preload" type="font/woff2"/>
+<title>API reference · TrustReviews</title>
+<meta content="TrustReviews API v2 reference." name="description"/>
+<link href="assets/img/favicon.svg" rel="icon" type="image/svg+xml"/><link href="favicon.ico" rel="icon" sizes="48x48"/><link href="favicon-32.png" rel="icon" sizes="32x32" type="image/png"/><link href="apple-touch-icon.png" rel="apple-touch-icon"/><link href="site.webmanifest" rel="manifest"/><meta content="#0c3035" name="theme-color"/>
+<link href="assets/site.css?v=202611241622" rel="stylesheet"/><!-- Cookie consent --><link rel="stylesheet" href="/assets/cookieconsent/cookieconsent.css?v=202611241622"><link rel="stylesheet" href="/assets/cookieconsent/cc-theme.css?v=202611241622"><link href="assets/auth-modal.css?v=202611241622" rel="stylesheet"/>
+</head>
+<body class="v2 page-dev page-dev-api">
+<a class="skip" href="developers/api#main">Skip to content</a>
+<header class="mast"><div class="wrap mast-bar">
+<a aria-label="TrustReviews.io home" class="brand" href="index.html">
+<img alt="" class="brand-mark" height="25" src="assets/brand/logo.svg" width="34"/>
+<span class="brand-name">TrustReviews<span class="brand-tld">.io</span></span>
+</a>
+<nav aria-label="Primary" class="site-nav" data-nav="" id="site-nav">
+<div class="nav-head"><a aria-label="TrustReviews.io home" class="brand" href="index.html">
+<img alt="" class="brand-mark" height="25" src="assets/brand/logo.svg" width="34"/>
+<span class="brand-name">TrustReviews<span class="brand-tld">.io</span></span>
+</a><button aria-label="Close menu" class="nav-close" data-nav-close="" type="button"><img alt="" height="18" src="assets/media/icons/close.svg" width="18"/></button></div>
+<ul>
+<li><a href="index.html">For you</a></li>
+<li><a href="businesses.html">For businesses</a></li>
+<li><a href="pricing.html">Pricing</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="support.html">Support</a></li>
+<li><a aria-current="page" href="developers.html">Developers</a></li>
+</ul>
+<button class="mast-login nav-login" data-join="" type="button">Log in</button>
+<a class="btn btn-mint nav-cta-mobile" href="index.html#site-q">Write a review</a>
+</nav>
+<div class="mast-actions">
+<button class="mast-login" data-join="" type="button">Log in</button>
+<a class="btn btn-mint btn-sm" href="index.html#site-q">Write a review</a>
+<a aria-label="Search a website" class="mast-search" href="index.html#site-q"><img alt="" height="17" src="assets/media/icons/search.svg" width="16"/></a>
+<button aria-controls="site-nav" aria-expanded="false" aria-label="Menu" class="nav-toggle" data-nav-toggle="" type="button"><span></span><span></span><span></span></button>
+</div>
+</div></header>
+
+<main id="main"><div class="dv-docs"><aside class="dv-side" aria-label="API reference"><a class="dv-side-top" href="developers">← Developers overview</a><p class="dv-side-h">Basics</p><ul><li><a href="developers/api#authentication">Authentication & errors</a></li></ul><p class="dv-side-h">Business</p><ul><li><a href="developers/api#get-business-profile"><span class="dv-m dv-m-get dv-m-sm">GET</span>Get business profile</a></li></ul><p class="dv-side-h">Reviews</p><ul><li><a href="developers/api#get-reviews"><span class="dv-m dv-m-get dv-m-sm">GET</span>List reviews</a></li><li><a href="developers/api#get-reviews-id"><span class="dv-m dv-m-get dv-m-sm">GET</span>Get a review</a></li><li><a href="developers/api#post-reviews-id-reply"><span class="dv-m dv-m-post dv-m-sm">POST</span>Reply to a review</a></li></ul><p class="dv-side-h">Trust Score</p><ul><li><a href="developers/api#get-trust-score"><span class="dv-m dv-m-get dv-m-sm">GET</span>Get Trust Score</a></li></ul><p class="dv-side-h">Invitations</p><ul><li><a href="developers/api#post-invitations"><span class="dv-m dv-m-post dv-m-sm">POST</span>Send an invitation</a></li><li><a href="developers/api#get-invitations"><span class="dv-m dv-m-get dv-m-sm">GET</span>List invitations</a></li></ul><p class="dv-side-h">Imports</p><ul><li><a href="developers/api#post-imports"><span class="dv-m dv-m-post dv-m-sm">POST</span>Start an import</a></li><li><a href="developers/api#get-imports-id"><span class="dv-m dv-m-get dv-m-sm">GET</span>Get import status</a></li></ul><p class="dv-side-h">Widgets</p><ul><li><a href="developers/api#get-widgets"><span class="dv-m dv-m-get dv-m-sm">GET</span>List widgets</a></li></ul><p class="dv-side-h">Analytics</p><ul><li><a href="developers/api#get-analytics-summary"><span class="dv-m dv-m-get dv-m-sm">GET</span>Analytics summary</a></li></ul><p class="dv-side-h">Webhooks</p><ul><li><a href="developers/api#post-webhooks"><span class="dv-m dv-m-post dv-m-sm">POST</span>Create a webhook</a></li><li><a href="developers/api#get-webhooks"><span class="dv-m dv-m-get dv-m-sm">GET</span>List webhooks</a></li><li><a href="developers/api#delete-webhooks-id"><span class="dv-m dv-m-delete dv-m-sm">DELETE</span>Delete a webhook</a></li></ul><p class="dv-side-h">TrustReview Events</p><ul><li><a href="developers/api#events"><span class="dv-m dv-m-post dv-m-sm">POST</span>Send an event</a></li><li><a href="developers/api#post-events-batch"><span class="dv-m dv-m-post dv-m-sm">POST</span>Send events in a batch</a></li><li><a href="developers/api#get-events"><span class="dv-m dv-m-get dv-m-sm">GET</span>List events</a></li><li><a href="developers/api#get-events-id"><span class="dv-m dv-m-get dv-m-sm">GET</span>Get an event</a></li><li><a href="developers/api#delete-events-id"><span class="dv-m dv-m-delete dv-m-sm">DELETE</span>Delete an event</a></li><li><a href="developers/api#delete-events-by-user-id-hash"><span class="dv-m dv-m-delete dv-m-sm">DELETE</span>Delete all events for a customer</a></li><li><a href="developers/api#get-events-settings"><span class="dv-m dv-m-get dv-m-sm">GET</span>Get notice settings</a></li><li><a href="developers/api#patch-events-settings"><span class="dv-m dv-m-patch dv-m-sm">PATCH</span>Update notice settings</a></li></ul><p class="dv-side-h">Event verification (public)</p><ul><li><a href="developers/api#verify"><span class="dv-m dv-m-get dv-m-sm">GET</span>Public verify page</a></li></ul></aside><div class="dv-content"><section class="dv-ep dv-intro-ep" id="authentication"><div class="dv-ep-main"><p class="eyebrow">API reference · v2</p><h1>TrustReviews API</h1><p>Base URL <code>https://trustreviews.io/api/v2/</code>. Every request needs an API key in the <code>Authorization</code> header as a Bearer token. Keys are issued from the business dashboard (coming soon). The API is part of the <strong>Premium plan ($129/mo)</strong>.</p><p class="dv-callout"><strong>Status:</strong> the API isn’t live yet. Every <code>/api/v2</code> endpoint currently returns <code>401 unauthorized</code>, so you can build and test your error handling now.</p><h4>Errors</h4><p>Errors share one shape: <code>error.code</code>, <code>error.message</code> and <code>error.status</code>. A wrong plan returns <code>403 plan_required</code>.</p></div><div class="dv-ep-code"><div class="dv-resp"><div class="dv-code-bar"><span class="dv-resp-label">401 · unauthorized</span><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane"><pre class="dv-pre"><code class="lang-json">{
+  "error": {
+    "code": "unauthorized",
+    "message": "Authentication failed. Provide a valid API key in the Authorization header.",
+    "status": 401
+  }
+}</code></pre></div></div><div class="dv-resp"><div class="dv-code-bar"><span class="dv-resp-label">403 · plan_required</span><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane"><pre class="dv-pre"><code class="lang-json">{
+  "error": {
+    "code": "plan_required",
+    "message": "The TrustReviews API is available on the Premium plan.",
+    "status": 403
+  }
+}</code></pre></div></div></div></section><div class="dv-group" id="group-business"><h2 class="dv-group-h">Business</h2><section class="dv-ep" id="get-business-profile"><div class="dv-ep-main"><h3>Get business profile</h3><p class="dv-line"><span class="dv-m dv-m-get">GET</span><code class="dv-path">/api/v2/business/profile</code><span class="dv-plan">Premium plan required</span></p><p>Returns the verified business profile tied to the API key: name, domains, plan and the public Trust Score.</p><h4>Errors</h4><ul class="dv-errs"><li><code>401 unauthorized</code> Missing or invalid API key. <strong>Every endpoint returns this today</strong>, until API keys go live.</li><li><code>403 plan_required</code> Your plan doesn’t include the API.</li><li><code>422 validation_failed</code> A field is missing or invalid.</li><li><code>429 rate_limited</code> Too many requests. Retry after the Retry-After header.</li></ul></div><div class="dv-ep-code"><div class="dv-code" data-dv-tabs=""><div class="dv-code-bar"><div role="tablist" aria-label="Language"><button type="button" role="tab" class="dv-tab is-on" aria-selected="true" data-tab="curl">curl</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="js">JavaScript</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="python">Python</button></div><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane" data-pane="curl"><pre class="dv-pre"><code class="lang-curl">curl -X GET 'https://trustreviews.io/api/v2/business/profile' \
+  -H "Authorization: Bearer $TRUSTREVIEWS_API_KEY"</code></pre></div><div class="dv-pane" data-pane="js" hidden><pre class="dv-pre"><code class="lang-js">const res = await fetch("https://trustreviews.io/api/v2/business/profile", {
+  method: "GET",
+  headers: { "Authorization": `Bearer ${process.env.TRUSTREVIEWS_API_KEY}` }
+});
+const data = await res.json();</code></pre></div><div class="dv-pane" data-pane="python" hidden><pre class="dv-pre"><code class="lang-python">import os, requests
+
+res = requests.get(
+    "https://trustreviews.io/api/v2/business/profile",
+    headers={"Authorization": f"Bearer {os.environ['TRUSTREVIEWS_API_KEY']}"},
+)
+print(res.status_code, res.json())</code></pre></div></div><div class="dv-resp"><div class="dv-code-bar"><span class="dv-resp-label">Example response · 200</span><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane"><pre class="dv-pre"><code class="lang-json">{
+  "id": "biz_31x9",
+  "name": "Example Coffee Co.",
+  "domains": [
+    "examplecoffee.co.uk"
+  ],
+  "plan": "premium",
+  "verified": true,
+  "trust_score": 4.6,
+  "review_count": 212,
+  "profile_url": "https://trustreviews.io/examplecoffee"
+}</code></pre></div></div><div class="dv-resp"><div class="dv-code-bar"><span class="dv-resp-label">Response today · 401</span><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane"><pre class="dv-pre"><code class="lang-json">{
+  "error": {
+    "code": "unauthorized",
+    "message": "Authentication failed. Provide a valid API key in the Authorization header.",
+    "status": 401
+  }
+}</code></pre></div></div></div></section></div><div class="dv-group" id="group-reviews"><h2 class="dv-group-h">Reviews</h2><section class="dv-ep" id="get-reviews"><div class="dv-ep-main"><h3>List reviews</h3><p class="dv-line"><span class="dv-m dv-m-get">GET</span><code class="dv-path">/api/v2/reviews</code><span class="dv-plan">Premium plan required</span></p><p>Lists published and held reviews for your business, newest first. Results are paginated with a cursor.</p><h4>Query parameters</h4><div class="dv-table-wrap"><table class="dv-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>status</code></td><td>string</td><td>published, held or all. Default published.</td></tr><tr><td><code>rating</code></td><td>integer</td><td>Filter by star rating, 1–5.</td></tr><tr><td><code>source</code></td><td>string</td><td>invited, organic or imported.</td></tr><tr><td><code>since</code></td><td>ISO 8601</td><td>Only reviews created after this time.</td></tr><tr><td><code>limit</code></td><td>integer</td><td>1–100. Default 20.</td></tr><tr><td><code>cursor</code></td><td>string</td><td>next_cursor from the previous page.</td></tr></tbody></table></div><h4>Errors</h4><ul class="dv-errs"><li><code>401 unauthorized</code> Missing or invalid API key. <strong>Every endpoint returns this today</strong>, until API keys go live.</li><li><code>403 plan_required</code> Your plan doesn’t include the API.</li><li><code>422 validation_failed</code> A field is missing or invalid.</li><li><code>429 rate_limited</code> Too many requests. Retry after the Retry-After header.</li></ul></div><div class="dv-ep-code"><div class="dv-code" data-dv-tabs=""><div class="dv-code-bar"><div role="tablist" aria-label="Language"><button type="button" role="tab" class="dv-tab is-on" aria-selected="true" data-tab="curl">curl</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="js">JavaScript</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="python">Python</button></div><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane" data-pane="curl"><pre class="dv-pre"><code class="lang-curl">curl -X GET 'https://trustreviews.io/api/v2/reviews' \
+  -H "Authorization: Bearer $TRUSTREVIEWS_API_KEY"</code></pre></div><div class="dv-pane" data-pane="js" hidden><pre class="dv-pre"><code class="lang-js">const res = await fetch("https://trustreviews.io/api/v2/reviews", {
+  method: "GET",
+  headers: { "Authorization": `Bearer ${process.env.TRUSTREVIEWS_API_KEY}` }
+});
+const data = await res.json();</code></pre></div><div class="dv-pane" data-pane="python" hidden><pre class="dv-pre"><code class="lang-python">import os, requests
+
+res = requests.get(
+    "https://trustreviews.io/api/v2/reviews",
+    headers={"Authorization": f"Bearer {os.environ['TRUSTREVIEWS_API_KEY']}"},
+)
+print(res.status_code, res.json())</code></pre></div></div><div class="dv-resp"><div class="dv-code-bar"><span class="dv-resp-label">Example response · 200</span><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane"><pre class="dv-pre"><code class="lang-json">{
+  "data": [
+    {
+      "id": "rev_8f2k1c",
+      "rating": 4,
+      "title": "Quick and clear",
+      "body": "Ordered on Monday, arrived Wednesday. Support answered within an hour.",
+      "experience_date": "2026-11-18",
+      "author": {
+        "display_name": "Hannah C.",
+        "identity_checked": true,
+        "linked_accounts": [
+          "linkedin"
+        ]
+      },
+      "source": "invited",
+      "status": "published",
+      "reply": null,
+      "created_at": "2026-11-19T09:12:04Z"
+    }
+  ],
+  "next_cursor": "c_2Yh8",
+  "has_more": true
+}</code></pre></div></div><div class="dv-resp"><div class="dv-code-bar"><span class="dv-resp-label">Response today · 401</span><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane"><pre class="dv-pre"><code class="lang-json">{
+  "error": {
+    "code": "unauthorized",
+    "message": "Authentication failed. Provide a valid API key in the Authorization header.",
+    "status": 401
+  }
+}</code></pre></div></div></div></section><section class="dv-ep" id="get-reviews-id"><div class="dv-ep-main"><h3>Get a review</h3><p class="dv-line"><span class="dv-m dv-m-get">GET</span><code class="dv-path">/api/v2/reviews/{id}</code><span class="dv-plan">Premium plan required</span></p><p>Returns one review, including its check status and any public reply.</p><h4>Path parameters</h4><div class="dv-table-wrap"><table class="dv-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code><span class=dv-req>required</span></td><td>string</td><td>Review ID, like rev_8f2k1c.</td></tr></tbody></table></div><h4>Errors</h4><ul class="dv-errs"><li><code>401 unauthorized</code> Missing or invalid API key. <strong>Every endpoint returns this today</strong>, until API keys go live.</li><li><code>403 plan_required</code> Your plan doesn’t include the API.</li><li><code>422 validation_failed</code> A field is missing or invalid.</li><li><code>429 rate_limited</code> Too many requests. Retry after the Retry-After header.</li></ul></div><div class="dv-ep-code"><div class="dv-code" data-dv-tabs=""><div class="dv-code-bar"><div role="tablist" aria-label="Language"><button type="button" role="tab" class="dv-tab is-on" aria-selected="true" data-tab="curl">curl</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="js">JavaScript</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="python">Python</button></div><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane" data-pane="curl"><pre class="dv-pre"><code class="lang-curl">curl -X GET 'https://trustreviews.io/api/v2/reviews/rev_8f2k1c' \
+  -H "Authorization: Bearer $TRUSTREVIEWS_API_KEY"</code></pre></div><div class="dv-pane" data-pane="js" hidden><pre class="dv-pre"><code class="lang-js">const res = await fetch("https://trustreviews.io/api/v2/reviews/rev_8f2k1c", {
+  method: "GET",
+  headers: { "Authorization": `Bearer ${process.env.TRUSTREVIEWS_API_KEY}` }
+});
+const data = await res.json();</code></pre></div><div class="dv-pane" data-pane="python" hidden><pre class="dv-pre"><code class="lang-python">import os, requests
+
+res = requests.get(
+    "https://trustreviews.io/api/v2/reviews/rev_8f2k1c",
+    headers={"Authorization": f"Bearer {os.environ['TRUSTREVIEWS_API_KEY']}"},
+)
+print(res.status_code, res.json())</code></pre></div></div><div class="dv-resp"><div class="dv-code-bar"><span class="dv-resp-label">Example response · 200</span><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane"><pre class="dv-pre"><code class="lang-json">{
+  "id": "rev_8f2k1c",
+  "rating": 4,
+  "title": "Quick and clear",
+  "body": "Ordered on Monday, arrived Wednesday. Support answered within an hour.",
+  "experience_date": "2026-11-18",
+  "author": {
+    "display_name": "Hannah C.",
+    "identity_checked": true,
+    "linked_accounts": [
+      "linkedin"
+    ]
+  },
+  "source": "invited",
+  "status": "published",
+  "reply": null,
+  "created_at": "2026-11-19T09:12:04Z"
+}</code></pre></div></div><div class="dv-resp"><div class="dv-code-bar"><span class="dv-resp-label">Response today · 401</span><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane"><pre class="dv-pre"><code class="lang-json">{
+  "error": {
+    "code": "unauthorized",
+    "message": "Authentication failed. Provide a valid API key in the Authorization header.",
+    "status": 401
+  }
+}</code></pre></div></div></div></section><section class="dv-ep" id="post-reviews-id-reply"><div class="dv-ep-main"><h3>Reply to a review</h3><p class="dv-line"><span class="dv-m dv-m-post">POST</span><code class="dv-path">/api/v2/reviews/{id}/reply</code><span class="dv-plan">Premium plan required</span></p><p>Posts or replaces your public reply on a review. Replies appear under the review on your profile.</p><h4>Path parameters</h4><div class="dv-table-wrap"><table class="dv-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code><span class=dv-req>required</span></td><td>string</td><td>Review ID.</td></tr></tbody></table></div><h4>Body</h4><div class="dv-table-wrap"><table class="dv-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>body</code><span class=dv-req>required</span></td><td>string</td><td>Reply text, 2–2000 characters.</td></tr></tbody></table></div><h4>Errors</h4><ul class="dv-errs"><li><code>401 unauthorized</code> Missing or invalid API key. <strong>Every endpoint returns this today</strong>, until API keys go live.</li><li><code>403 plan_required</code> Your plan doesn’t include the API.</li><li><code>422 validation_failed</code> A field is missing or invalid.</li><li><code>429 rate_limited</code> Too many requests. Retry after the Retry-After header.</li></ul></div><div class="dv-ep-code"><div class="dv-code" data-dv-tabs=""><div class="dv-code-bar"><div role="tablist" aria-label="Language"><button type="button" role="tab" class="dv-tab is-on" aria-selected="true" data-tab="curl">curl</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="js">JavaScript</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="python">Python</button></div><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane" data-pane="curl"><pre class="dv-pre"><code class="lang-curl">curl -X POST 'https://trustreviews.io/api/v2/reviews/rev_8f2k1c/reply' \
+  -H "Authorization: Bearer $TRUSTREVIEWS_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"body": "Thanks Hannah, glad it arrived quickly."}'</code></pre></div><div class="dv-pane" data-pane="js" hidden><pre class="dv-pre"><code class="lang-js">const res = await fetch("https://trustreviews.io/api/v2/reviews/rev_8f2k1c/reply", {
+  method: "POST",
+  headers: { "Authorization": `Bearer ${process.env.TRUSTREVIEWS_API_KEY}`, "Content-Type": "application/json" },
+  body: JSON.stringify({
+    "body": "Thanks Hannah, glad it arrived quickly."
+  })
+});
+const data = await res.json();</code></pre></div><div class="dv-pane" data-pane="python" hidden><pre class="dv-pre"><code class="lang-python">import os, requests
+
+res = requests.post(
+    "https://trustreviews.io/api/v2/reviews/rev_8f2k1c/reply",
+    headers={"Authorization": f"Bearer {os.environ['TRUSTREVIEWS_API_KEY']}"},
+    json={"body": "Thanks Hannah, glad it arrived quickly."},
+)
+print(res.status_code, res.json())</code></pre></div></div><div class="dv-resp"><div class="dv-code-bar"><span class="dv-resp-label">Example response · 201</span><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane"><pre class="dv-pre"><code class="lang-json">{
+  "review_id": "rev_8f2k1c",
+  "reply": {
+    "body": "Thanks Hannah, glad it arrived quickly.",
+    "created_at": "2026-11-23T10:01:44Z"
+  }
+}</code></pre></div></div><div class="dv-resp"><div class="dv-code-bar"><span class="dv-resp-label">Response today · 401</span><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane"><pre class="dv-pre"><code class="lang-json">{
+  "error": {
+    "code": "unauthorized",
+    "message": "Authentication failed. Provide a valid API key in the Authorization header.",
+    "status": 401
+  }
+}</code></pre></div></div></div></section></div><div class="dv-group" id="group-trust"><h2 class="dv-group-h">Trust Score</h2><section class="dv-ep" id="get-trust-score"><div class="dv-ep-main"><h3>Get Trust Score</h3><p class="dv-line"><span class="dv-m dv-m-get">GET</span><code class="dv-path">/api/v2/trust-score</code><span class="dv-plan">Premium plan required</span></p><p>Returns the current Trust Score, the star breakdown and how many reviews are held.</p><h4>Errors</h4><ul class="dv-errs"><li><code>401 unauthorized</code> Missing or invalid API key. <strong>Every endpoint returns this today</strong>, until API keys go live.</li><li><code>403 plan_required</code> Your plan doesn’t include the API.</li><li><code>422 validation_failed</code> A field is missing or invalid.</li><li><code>429 rate_limited</code> Too many requests. Retry after the Retry-After header.</li></ul></div><div class="dv-ep-code"><div class="dv-code" data-dv-tabs=""><div class="dv-code-bar"><div role="tablist" aria-label="Language"><button type="button" role="tab" class="dv-tab is-on" aria-selected="true" data-tab="curl">curl</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="js">JavaScript</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="python">Python</button></div><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane" data-pane="curl"><pre class="dv-pre"><code class="lang-curl">curl -X GET 'https://trustreviews.io/api/v2/trust-score' \
+  -H "Authorization: Bearer $TRUSTREVIEWS_API_KEY"</code></pre></div><div class="dv-pane" data-pane="js" hidden><pre class="dv-pre"><code class="lang-js">const res = await fetch("https://trustreviews.io/api/v2/trust-score", {
+  method: "GET",
+  headers: { "Authorization": `Bearer ${process.env.TRUSTREVIEWS_API_KEY}` }
+});
+const data = await res.json();</code></pre></div><div class="dv-pane" data-pane="python" hidden><pre class="dv-pre"><code class="lang-python">import os, requests
+
+res = requests.get(
+    "https://trustreviews.io/api/v2/trust-score",
+    headers={"Authorization": f"Bearer {os.environ['TRUSTREVIEWS_API_KEY']}"},
+)
+print(res.status_code, res.json())</code></pre></div></div><div class="dv-resp"><div class="dv-code-bar"><span class="dv-resp-label">Example response · 200</span><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane"><pre class="dv-pre"><code class="lang-json">{
+  "trust_score": 4.6,
+  "review_count": 212,
+  "breakdown": {
+    "5": 141,
+    "4": 44,
+    "3": 12,
+    "2": 6,
+    "1": 9
+  },
+  "held_count": 3,
+  "updated_at": "2026-11-23T09:00:00Z"
+}</code></pre></div></div><div class="dv-resp"><div class="dv-code-bar"><span class="dv-resp-label">Response today · 401</span><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane"><pre class="dv-pre"><code class="lang-json">{
+  "error": {
+    "code": "unauthorized",
+    "message": "Authentication failed. Provide a valid API key in the Authorization header.",
+    "status": 401
+  }
+}</code></pre></div></div></div></section></div><div class="dv-group" id="group-invitations"><h2 class="dv-group-h">Invitations</h2><section class="dv-ep" id="post-invitations"><div class="dv-ep-main"><h3>Send an invitation</h3><p class="dv-line"><span class="dv-m dv-m-post">POST</span><code class="dv-path">/api/v2/invitations</code><span class="dv-plan">Premium plan required</span></p><p>Invites a customer to review you. Invitations count toward your plan allowance.</p><h4>Body</h4><div class="dv-table-wrap"><table class="dv-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>email</code><span class=dv-req>required</span></td><td>string</td><td>Customer email.</td></tr><tr><td><code>name</code></td><td>string</td><td>Customer first name for the email.</td></tr><tr><td><code>reference</code></td><td>string</td><td>Your order number.</td></tr><tr><td><code>send_at</code></td><td>ISO 8601</td><td>Schedule for later. Default now.</td></tr></tbody></table></div><h4>Errors</h4><ul class="dv-errs"><li><code>401 unauthorized</code> Missing or invalid API key. <strong>Every endpoint returns this today</strong>, until API keys go live.</li><li><code>403 plan_required</code> Your plan doesn’t include the API.</li><li><code>422 validation_failed</code> A field is missing or invalid.</li><li><code>429 rate_limited</code> Too many requests. Retry after the Retry-After header.</li></ul></div><div class="dv-ep-code"><div class="dv-code" data-dv-tabs=""><div class="dv-code-bar"><div role="tablist" aria-label="Language"><button type="button" role="tab" class="dv-tab is-on" aria-selected="true" data-tab="curl">curl</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="js">JavaScript</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="python">Python</button></div><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane" data-pane="curl"><pre class="dv-pre"><code class="lang-curl">curl -X POST 'https://trustreviews.io/api/v2/invitations' \
+  -H "Authorization: Bearer $TRUSTREVIEWS_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"email": "sam@example.com", "name": "Sam", "reference": "10482"}'</code></pre></div><div class="dv-pane" data-pane="js" hidden><pre class="dv-pre"><code class="lang-js">const res = await fetch("https://trustreviews.io/api/v2/invitations", {
+  method: "POST",
+  headers: { "Authorization": `Bearer ${process.env.TRUSTREVIEWS_API_KEY}`, "Content-Type": "application/json" },
+  body: JSON.stringify({
+    "email": "sam@example.com",
+    "name": "Sam",
+    "reference": "10482"
+  })
+});
+const data = await res.json();</code></pre></div><div class="dv-pane" data-pane="python" hidden><pre class="dv-pre"><code class="lang-python">import os, requests
+
+res = requests.post(
+    "https://trustreviews.io/api/v2/invitations",
+    headers={"Authorization": f"Bearer {os.environ['TRUSTREVIEWS_API_KEY']}"},
+    json={"email": "sam@example.com", "name": "Sam", "reference": "10482"},
+)
+print(res.status_code, res.json())</code></pre></div></div><div class="dv-resp"><div class="dv-code-bar"><span class="dv-resp-label">Example response · 201</span><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane"><pre class="dv-pre"><code class="lang-json">{
+  "id": "inv_7Qd2",
+  "status": "scheduled",
+  "send_at": "2026-11-23T10:05:00Z"
+}</code></pre></div></div><div class="dv-resp"><div class="dv-code-bar"><span class="dv-resp-label">Response today · 401</span><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane"><pre class="dv-pre"><code class="lang-json">{
+  "error": {
+    "code": "unauthorized",
+    "message": "Authentication failed. Provide a valid API key in the Authorization header.",
+    "status": 401
+  }
+}</code></pre></div></div></div></section><section class="dv-ep" id="get-invitations"><div class="dv-ep-main"><h3>List invitations</h3><p class="dv-line"><span class="dv-m dv-m-get">GET</span><code class="dv-path">/api/v2/invitations</code><span class="dv-plan">Premium plan required</span></p><p>Lists invitations and their status: scheduled, sent, opened, reviewed or bounced.</p><h4>Query parameters</h4><div class="dv-table-wrap"><table class="dv-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>status</code></td><td>string</td><td>Filter by status.</td></tr><tr><td><code>limit</code></td><td>integer</td><td>1–100. Default 20.</td></tr><tr><td><code>cursor</code></td><td>string</td><td>Pagination cursor.</td></tr></tbody></table></div><h4>Errors</h4><ul class="dv-errs"><li><code>401 unauthorized</code> Missing or invalid API key. <strong>Every endpoint returns this today</strong>, until API keys go live.</li><li><code>403 plan_required</code> Your plan doesn’t include the API.</li><li><code>422 validation_failed</code> A field is missing or invalid.</li><li><code>429 rate_limited</code> Too many requests. Retry after the Retry-After header.</li></ul></div><div class="dv-ep-code"><div class="dv-code" data-dv-tabs=""><div class="dv-code-bar"><div role="tablist" aria-label="Language"><button type="button" role="tab" class="dv-tab is-on" aria-selected="true" data-tab="curl">curl</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="js">JavaScript</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="python">Python</button></div><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane" data-pane="curl"><pre class="dv-pre"><code class="lang-curl">curl -X GET 'https://trustreviews.io/api/v2/invitations' \
+  -H "Authorization: Bearer $TRUSTREVIEWS_API_KEY"</code></pre></div><div class="dv-pane" data-pane="js" hidden><pre class="dv-pre"><code class="lang-js">const res = await fetch("https://trustreviews.io/api/v2/invitations", {
+  method: "GET",
+  headers: { "Authorization": `Bearer ${process.env.TRUSTREVIEWS_API_KEY}` }
+});
+const data = await res.json();</code></pre></div><div class="dv-pane" data-pane="python" hidden><pre class="dv-pre"><code class="lang-python">import os, requests
+
+res = requests.get(
+    "https://trustreviews.io/api/v2/invitations",
+    headers={"Authorization": f"Bearer {os.environ['TRUSTREVIEWS_API_KEY']}"},
+)
+print(res.status_code, res.json())</code></pre></div></div><div class="dv-resp"><div class="dv-code-bar"><span class="dv-resp-label">Example response · 200</span><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane"><pre class="dv-pre"><code class="lang-json">{
+  "data": [
+    {
+      "id": "inv_7Qd2",
+      "email": "s***@example.com",
+      "status": "sent",
+      "reference": "10482",
+      "sent_at": "2026-11-23T10:05:02Z"
+    }
+  ],
+  "next_cursor": null,
+  "has_more": false
+}</code></pre></div></div><div class="dv-resp"><div class="dv-code-bar"><span class="dv-resp-label">Response today · 401</span><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane"><pre class="dv-pre"><code class="lang-json">{
+  "error": {
+    "code": "unauthorized",
+    "message": "Authentication failed. Provide a valid API key in the Authorization header.",
+    "status": 401
+  }
+}</code></pre></div></div></div></section></div><div class="dv-group" id="group-imports"><h2 class="dv-group-h">Imports</h2><section class="dv-ep" id="post-imports"><div class="dv-ep-main"><h3>Start an import</h3><p class="dv-line"><span class="dv-m dv-m-post">POST</span><code class="dv-path">/api/v2/imports</code><span class="dv-plan">Premium plan required</span></p><p>Imports existing reviews from another platform. Imported reviews keep a label showing where they came from.</p><h4>Body</h4><div class="dv-table-wrap"><table class="dv-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>source</code><span class=dv-req>required</span></td><td>string</td><td>google, facebook or other.</td></tr><tr><td><code>source_url</code><span class=dv-req>required</span></td><td>string</td><td>Your public profile URL on that platform.</td></tr></tbody></table></div><h4>Errors</h4><ul class="dv-errs"><li><code>401 unauthorized</code> Missing or invalid API key. <strong>Every endpoint returns this today</strong>, until API keys go live.</li><li><code>403 plan_required</code> Your plan doesn’t include the API.</li><li><code>422 validation_failed</code> A field is missing or invalid.</li><li><code>429 rate_limited</code> Too many requests. Retry after the Retry-After header.</li></ul></div><div class="dv-ep-code"><div class="dv-code" data-dv-tabs=""><div class="dv-code-bar"><div role="tablist" aria-label="Language"><button type="button" role="tab" class="dv-tab is-on" aria-selected="true" data-tab="curl">curl</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="js">JavaScript</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="python">Python</button></div><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane" data-pane="curl"><pre class="dv-pre"><code class="lang-curl">curl -X POST 'https://trustreviews.io/api/v2/imports' \
+  -H "Authorization: Bearer $TRUSTREVIEWS_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"source": "google", "source_url": "https://g.page/examplecoffee"}'</code></pre></div><div class="dv-pane" data-pane="js" hidden><pre class="dv-pre"><code class="lang-js">const res = await fetch("https://trustreviews.io/api/v2/imports", {
+  method: "POST",
+  headers: { "Authorization": `Bearer ${process.env.TRUSTREVIEWS_API_KEY}`, "Content-Type": "application/json" },
+  body: JSON.stringify({
+    "source": "google",
+    "source_url": "https://g.page/examplecoffee"
+  })
+});
+const data = await res.json();</code></pre></div><div class="dv-pane" data-pane="python" hidden><pre class="dv-pre"><code class="lang-python">import os, requests
+
+res = requests.post(
+    "https://trustreviews.io/api/v2/imports",
+    headers={"Authorization": f"Bearer {os.environ['TRUSTREVIEWS_API_KEY']}"},
+    json={"source": "google", "source_url": "https://g.page/examplecoffee"},
+)
+print(res.status_code, res.json())</code></pre></div></div><div class="dv-resp"><div class="dv-code-bar"><span class="dv-resp-label">Example response · 201</span><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane"><pre class="dv-pre"><code class="lang-json">{
+  "id": "imp_44a1",
+  "status": "queued",
+  "source": "google"
+}</code></pre></div></div><div class="dv-resp"><div class="dv-code-bar"><span class="dv-resp-label">Response today · 401</span><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane"><pre class="dv-pre"><code class="lang-json">{
+  "error": {
+    "code": "unauthorized",
+    "message": "Authentication failed. Provide a valid API key in the Authorization header.",
+    "status": 401
+  }
+}</code></pre></div></div></div></section><section class="dv-ep" id="get-imports-id"><div class="dv-ep-main"><h3>Get import status</h3><p class="dv-line"><span class="dv-m dv-m-get">GET</span><code class="dv-path">/api/v2/imports/{id}</code><span class="dv-plan">Premium plan required</span></p><p>Returns progress for an import.</p><h4>Path parameters</h4><div class="dv-table-wrap"><table class="dv-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code><span class=dv-req>required</span></td><td>string</td><td>Import ID.</td></tr></tbody></table></div><h4>Errors</h4><ul class="dv-errs"><li><code>401 unauthorized</code> Missing or invalid API key. <strong>Every endpoint returns this today</strong>, until API keys go live.</li><li><code>403 plan_required</code> Your plan doesn’t include the API.</li><li><code>422 validation_failed</code> A field is missing or invalid.</li><li><code>429 rate_limited</code> Too many requests. Retry after the Retry-After header.</li></ul></div><div class="dv-ep-code"><div class="dv-code" data-dv-tabs=""><div class="dv-code-bar"><div role="tablist" aria-label="Language"><button type="button" role="tab" class="dv-tab is-on" aria-selected="true" data-tab="curl">curl</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="js">JavaScript</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="python">Python</button></div><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane" data-pane="curl"><pre class="dv-pre"><code class="lang-curl">curl -X GET 'https://trustreviews.io/api/v2/imports/imp_44a1' \
+  -H "Authorization: Bearer $TRUSTREVIEWS_API_KEY"</code></pre></div><div class="dv-pane" data-pane="js" hidden><pre class="dv-pre"><code class="lang-js">const res = await fetch("https://trustreviews.io/api/v2/imports/imp_44a1", {
+  method: "GET",
+  headers: { "Authorization": `Bearer ${process.env.TRUSTREVIEWS_API_KEY}` }
+});
+const data = await res.json();</code></pre></div><div class="dv-pane" data-pane="python" hidden><pre class="dv-pre"><code class="lang-python">import os, requests
+
+res = requests.get(
+    "https://trustreviews.io/api/v2/imports/imp_44a1",
+    headers={"Authorization": f"Bearer {os.environ['TRUSTREVIEWS_API_KEY']}"},
+)
+print(res.status_code, res.json())</code></pre></div></div><div class="dv-resp"><div class="dv-code-bar"><span class="dv-resp-label">Example response · 200</span><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane"><pre class="dv-pre"><code class="lang-json">{
+  "id": "imp_44a1",
+  "status": "running",
+  "imported": 64,
+  "skipped": 2,
+  "total": 120
+}</code></pre></div></div><div class="dv-resp"><div class="dv-code-bar"><span class="dv-resp-label">Response today · 401</span><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane"><pre class="dv-pre"><code class="lang-json">{
+  "error": {
+    "code": "unauthorized",
+    "message": "Authentication failed. Provide a valid API key in the Authorization header.",
+    "status": 401
+  }
+}</code></pre></div></div></div></section></div><div class="dv-group" id="group-widgets"><h2 class="dv-group-h">Widgets</h2><section class="dv-ep" id="get-widgets"><div class="dv-ep-main"><h3>List widgets</h3><p class="dv-line"><span class="dv-m dv-m-get">GET</span><code class="dv-path">/api/v2/widgets</code><span class="dv-plan">Premium plan required</span></p><p>Lists your review widgets with their embed snippets.</p><h4>Errors</h4><ul class="dv-errs"><li><code>401 unauthorized</code> Missing or invalid API key. <strong>Every endpoint returns this today</strong>, until API keys go live.</li><li><code>403 plan_required</code> Your plan doesn’t include the API.</li><li><code>422 validation_failed</code> A field is missing or invalid.</li><li><code>429 rate_limited</code> Too many requests. Retry after the Retry-After header.</li></ul></div><div class="dv-ep-code"><div class="dv-code" data-dv-tabs=""><div class="dv-code-bar"><div role="tablist" aria-label="Language"><button type="button" role="tab" class="dv-tab is-on" aria-selected="true" data-tab="curl">curl</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="js">JavaScript</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="python">Python</button></div><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane" data-pane="curl"><pre class="dv-pre"><code class="lang-curl">curl -X GET 'https://trustreviews.io/api/v2/widgets' \
+  -H "Authorization: Bearer $TRUSTREVIEWS_API_KEY"</code></pre></div><div class="dv-pane" data-pane="js" hidden><pre class="dv-pre"><code class="lang-js">const res = await fetch("https://trustreviews.io/api/v2/widgets", {
+  method: "GET",
+  headers: { "Authorization": `Bearer ${process.env.TRUSTREVIEWS_API_KEY}` }
+});
+const data = await res.json();</code></pre></div><div class="dv-pane" data-pane="python" hidden><pre class="dv-pre"><code class="lang-python">import os, requests
+
+res = requests.get(
+    "https://trustreviews.io/api/v2/widgets",
+    headers={"Authorization": f"Bearer {os.environ['TRUSTREVIEWS_API_KEY']}"},
+)
+print(res.status_code, res.json())</code></pre></div></div><div class="dv-resp"><div class="dv-code-bar"><span class="dv-resp-label">Example response · 200</span><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane"><pre class="dv-pre"><code class="lang-json">{
+  "data": [
+    {
+      "id": "wdg_mini",
+      "type": "mini",
+      "embed": "&lt;div data-trustreviews-widget=\"wdg_mini\"&gt;&lt;/div&gt;"
+    }
+  ]
+}</code></pre></div></div><div class="dv-resp"><div class="dv-code-bar"><span class="dv-resp-label">Response today · 401</span><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane"><pre class="dv-pre"><code class="lang-json">{
+  "error": {
+    "code": "unauthorized",
+    "message": "Authentication failed. Provide a valid API key in the Authorization header.",
+    "status": 401
+  }
+}</code></pre></div></div></div></section></div><div class="dv-group" id="group-analytics"><h2 class="dv-group-h">Analytics</h2><section class="dv-ep" id="get-analytics-summary"><div class="dv-ep-main"><h3>Analytics summary</h3><p class="dv-line"><span class="dv-m dv-m-get">GET</span><code class="dv-path">/api/v2/analytics/summary</code><span class="dv-plan">Premium plan required</span></p><p>Totals for a period: invitations, open rate, new reviews, average rating and widget views.</p><h4>Query parameters</h4><div class="dv-table-wrap"><table class="dv-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>from</code></td><td>date</td><td>Start date. Default 30 days ago.</td></tr><tr><td><code>to</code></td><td>date</td><td>End date. Default today.</td></tr></tbody></table></div><h4>Errors</h4><ul class="dv-errs"><li><code>401 unauthorized</code> Missing or invalid API key. <strong>Every endpoint returns this today</strong>, until API keys go live.</li><li><code>403 plan_required</code> Your plan doesn’t include the API.</li><li><code>422 validation_failed</code> A field is missing or invalid.</li><li><code>429 rate_limited</code> Too many requests. Retry after the Retry-After header.</li></ul></div><div class="dv-ep-code"><div class="dv-code" data-dv-tabs=""><div class="dv-code-bar"><div role="tablist" aria-label="Language"><button type="button" role="tab" class="dv-tab is-on" aria-selected="true" data-tab="curl">curl</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="js">JavaScript</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="python">Python</button></div><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane" data-pane="curl"><pre class="dv-pre"><code class="lang-curl">curl -X GET 'https://trustreviews.io/api/v2/analytics/summary' \
+  -H "Authorization: Bearer $TRUSTREVIEWS_API_KEY"</code></pre></div><div class="dv-pane" data-pane="js" hidden><pre class="dv-pre"><code class="lang-js">const res = await fetch("https://trustreviews.io/api/v2/analytics/summary", {
+  method: "GET",
+  headers: { "Authorization": `Bearer ${process.env.TRUSTREVIEWS_API_KEY}` }
+});
+const data = await res.json();</code></pre></div><div class="dv-pane" data-pane="python" hidden><pre class="dv-pre"><code class="lang-python">import os, requests
+
+res = requests.get(
+    "https://trustreviews.io/api/v2/analytics/summary",
+    headers={"Authorization": f"Bearer {os.environ['TRUSTREVIEWS_API_KEY']}"},
+)
+print(res.status_code, res.json())</code></pre></div></div><div class="dv-resp"><div class="dv-code-bar"><span class="dv-resp-label">Example response · 200</span><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane"><pre class="dv-pre"><code class="lang-json">{
+  "from": "2026-10-24",
+  "to": "2026-11-23",
+  "invitations_sent": 286,
+  "open_rate": 0.61,
+  "new_reviews": 74,
+  "average_rating": 4.5,
+  "widget_views": 18342
+}</code></pre></div></div><div class="dv-resp"><div class="dv-code-bar"><span class="dv-resp-label">Response today · 401</span><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane"><pre class="dv-pre"><code class="lang-json">{
+  "error": {
+    "code": "unauthorized",
+    "message": "Authentication failed. Provide a valid API key in the Authorization header.",
+    "status": 401
+  }
+}</code></pre></div></div></div></section></div><div class="dv-group" id="group-webhooks"><h2 class="dv-group-h">Webhooks</h2><section class="dv-ep" id="post-webhooks"><div class="dv-ep-main"><h3>Create a webhook</h3><p class="dv-line"><span class="dv-m dv-m-post">POST</span><code class="dv-path">/api/v2/webhooks</code><span class="dv-plan">Premium plan required</span></p><p>Registers an HTTPS endpoint for events like review.published or review.held. Payloads are signed with the returned secret.</p><h4>Body</h4><div class="dv-table-wrap"><table class="dv-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>url</code><span class=dv-req>required</span></td><td>string</td><td>HTTPS URL.</td></tr><tr><td><code>events</code><span class=dv-req>required</span></td><td>string[]</td><td>review.published, review.held, review.replied, import.completed, event.displayed.</td></tr></tbody></table></div><h4>Errors</h4><ul class="dv-errs"><li><code>401 unauthorized</code> Missing or invalid API key. <strong>Every endpoint returns this today</strong>, until API keys go live.</li><li><code>403 plan_required</code> Your plan doesn’t include the API.</li><li><code>422 validation_failed</code> A field is missing or invalid.</li><li><code>429 rate_limited</code> Too many requests. Retry after the Retry-After header.</li></ul></div><div class="dv-ep-code"><div class="dv-code" data-dv-tabs=""><div class="dv-code-bar"><div role="tablist" aria-label="Language"><button type="button" role="tab" class="dv-tab is-on" aria-selected="true" data-tab="curl">curl</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="js">JavaScript</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="python">Python</button></div><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane" data-pane="curl"><pre class="dv-pre"><code class="lang-curl">curl -X POST 'https://trustreviews.io/api/v2/webhooks' \
+  -H "Authorization: Bearer $TRUSTREVIEWS_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"url": "https://yourshop.com/hooks/trustreviews", "events": ["review.published", "review.held"]}'</code></pre></div><div class="dv-pane" data-pane="js" hidden><pre class="dv-pre"><code class="lang-js">const res = await fetch("https://trustreviews.io/api/v2/webhooks", {
+  method: "POST",
+  headers: { "Authorization": `Bearer ${process.env.TRUSTREVIEWS_API_KEY}`, "Content-Type": "application/json" },
+  body: JSON.stringify({
+    "url": "https://yourshop.com/hooks/trustreviews",
+    "events": [
+      "review.published",
+      "review.held"
+    ]
+  })
+});
+const data = await res.json();</code></pre></div><div class="dv-pane" data-pane="python" hidden><pre class="dv-pre"><code class="lang-python">import os, requests
+
+res = requests.post(
+    "https://trustreviews.io/api/v2/webhooks",
+    headers={"Authorization": f"Bearer {os.environ['TRUSTREVIEWS_API_KEY']}"},
+    json={"url": "https://yourshop.com/hooks/trustreviews", "events": ["review.published", "review.held"]},
+)
+print(res.status_code, res.json())</code></pre></div></div><div class="dv-resp"><div class="dv-code-bar"><span class="dv-resp-label">Example response · 201</span><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane"><pre class="dv-pre"><code class="lang-json">{
+  "id": "wh_9k2",
+  "url": "https://yourshop.com/hooks/trustreviews",
+  "events": [
+    "review.published",
+    "review.held"
+  ],
+  "secret": "whsec_…"
+}</code></pre></div></div><div class="dv-resp"><div class="dv-code-bar"><span class="dv-resp-label">Response today · 401</span><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane"><pre class="dv-pre"><code class="lang-json">{
+  "error": {
+    "code": "unauthorized",
+    "message": "Authentication failed. Provide a valid API key in the Authorization header.",
+    "status": 401
+  }
+}</code></pre></div></div></div></section><section class="dv-ep" id="get-webhooks"><div class="dv-ep-main"><h3>List webhooks</h3><p class="dv-line"><span class="dv-m dv-m-get">GET</span><code class="dv-path">/api/v2/webhooks</code><span class="dv-plan">Premium plan required</span></p><p>Lists registered webhooks.</p><h4>Errors</h4><ul class="dv-errs"><li><code>401 unauthorized</code> Missing or invalid API key. <strong>Every endpoint returns this today</strong>, until API keys go live.</li><li><code>403 plan_required</code> Your plan doesn’t include the API.</li><li><code>422 validation_failed</code> A field is missing or invalid.</li><li><code>429 rate_limited</code> Too many requests. Retry after the Retry-After header.</li></ul></div><div class="dv-ep-code"><div class="dv-code" data-dv-tabs=""><div class="dv-code-bar"><div role="tablist" aria-label="Language"><button type="button" role="tab" class="dv-tab is-on" aria-selected="true" data-tab="curl">curl</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="js">JavaScript</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="python">Python</button></div><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane" data-pane="curl"><pre class="dv-pre"><code class="lang-curl">curl -X GET 'https://trustreviews.io/api/v2/webhooks' \
+  -H "Authorization: Bearer $TRUSTREVIEWS_API_KEY"</code></pre></div><div class="dv-pane" data-pane="js" hidden><pre class="dv-pre"><code class="lang-js">const res = await fetch("https://trustreviews.io/api/v2/webhooks", {
+  method: "GET",
+  headers: { "Authorization": `Bearer ${process.env.TRUSTREVIEWS_API_KEY}` }
+});
+const data = await res.json();</code></pre></div><div class="dv-pane" data-pane="python" hidden><pre class="dv-pre"><code class="lang-python">import os, requests
+
+res = requests.get(
+    "https://trustreviews.io/api/v2/webhooks",
+    headers={"Authorization": f"Bearer {os.environ['TRUSTREVIEWS_API_KEY']}"},
+)
+print(res.status_code, res.json())</code></pre></div></div><div class="dv-resp"><div class="dv-code-bar"><span class="dv-resp-label">Example response · 200</span><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane"><pre class="dv-pre"><code class="lang-json">{
+  "data": [
+    {
+      "id": "wh_9k2",
+      "url": "https://yourshop.com/hooks/trustreviews",
+      "events": [
+        "review.published"
+      ]
+    }
+  ]
+}</code></pre></div></div><div class="dv-resp"><div class="dv-code-bar"><span class="dv-resp-label">Response today · 401</span><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane"><pre class="dv-pre"><code class="lang-json">{
+  "error": {
+    "code": "unauthorized",
+    "message": "Authentication failed. Provide a valid API key in the Authorization header.",
+    "status": 401
+  }
+}</code></pre></div></div></div></section><section class="dv-ep" id="delete-webhooks-id"><div class="dv-ep-main"><h3>Delete a webhook</h3><p class="dv-line"><span class="dv-m dv-m-delete">DELETE</span><code class="dv-path">/api/v2/webhooks/{id}</code><span class="dv-plan">Premium plan required</span></p><p>Removes a webhook.</p><h4>Path parameters</h4><div class="dv-table-wrap"><table class="dv-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code><span class=dv-req>required</span></td><td>string</td><td>Webhook ID.</td></tr></tbody></table></div><h4>Errors</h4><ul class="dv-errs"><li><code>401 unauthorized</code> Missing or invalid API key. <strong>Every endpoint returns this today</strong>, until API keys go live.</li><li><code>403 plan_required</code> Your plan doesn’t include the API.</li><li><code>422 validation_failed</code> A field is missing or invalid.</li><li><code>429 rate_limited</code> Too many requests. Retry after the Retry-After header.</li></ul></div><div class="dv-ep-code"><div class="dv-code" data-dv-tabs=""><div class="dv-code-bar"><div role="tablist" aria-label="Language"><button type="button" role="tab" class="dv-tab is-on" aria-selected="true" data-tab="curl">curl</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="js">JavaScript</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="python">Python</button></div><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane" data-pane="curl"><pre class="dv-pre"><code class="lang-curl">curl -X DELETE 'https://trustreviews.io/api/v2/webhooks/wh_9k2' \
+  -H "Authorization: Bearer $TRUSTREVIEWS_API_KEY"</code></pre></div><div class="dv-pane" data-pane="js" hidden><pre class="dv-pre"><code class="lang-js">const res = await fetch("https://trustreviews.io/api/v2/webhooks/wh_9k2", {
+  method: "DELETE",
+  headers: { "Authorization": `Bearer ${process.env.TRUSTREVIEWS_API_KEY}` }
+});
+const data = await res.json();</code></pre></div><div class="dv-pane" data-pane="python" hidden><pre class="dv-pre"><code class="lang-python">import os, requests
+
+res = requests.delete(
+    "https://trustreviews.io/api/v2/webhooks/wh_9k2",
+    headers={"Authorization": f"Bearer {os.environ['TRUSTREVIEWS_API_KEY']}"},
+)
+print(res.status_code, res.json())</code></pre></div></div><div class="dv-resp"><div class="dv-code-bar"><span class="dv-resp-label">Example response · 200</span><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane"><pre class="dv-pre"><code class="lang-json">{
+  "id": "wh_9k2",
+  "deleted": true
+}</code></pre></div></div><div class="dv-resp"><div class="dv-code-bar"><span class="dv-resp-label">Response today · 401</span><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane"><pre class="dv-pre"><code class="lang-json">{
+  "error": {
+    "code": "unauthorized",
+    "message": "Authentication failed. Provide a valid API key in the Authorization header.",
+    "status": 401
+  }
+}</code></pre></div></div></div></section></div><div class="dv-group" id="group-events"><h2 class="dv-group-h">TrustReview Events</h2><section class="dv-ep" id="events"><div class="dv-ep-main"><h3>Send an event</h3><p class="dv-line"><span class="dv-m dv-m-post">POST</span><code class="dv-path">/api/v2/events</code><span class="dv-plan">Premium plan required</span></p><p>Sends one customer event, like a purchase, to show as a notice in the bottom-left corner of your site. Send every event you want shown, with your own event name (purchase is the most common). Only events with consent_given true are ever displayed. Every event is screened by TrustEvent™ before it can be shown, and the response includes a public verify_url anyone can open to check it.</p><p class="dv-callout"><strong>Sending from the browser?</strong> <a href="developers/sdk#send">trustreviews.js</a> has <code>TrustReviews.track()</code>, which builds this request for you, hashes the user id, checks consent and retries. Events still need the Premium plan.</p><h4>Body</h4><div class="dv-table-wrap"><table class="dv-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>event_name</code><span class=dv-req>required</span></td><td>string</td><td>Your own name for the event, like purchase, booking or signup. Lowercase letters, numbers and underscores.</td></tr><tr><td><code>event_id</code><span class=dv-req>required</span></td><td>string</td><td>Your unique ID for this event. Used as an idempotency key: sending the same event_id twice returns the first result.</td></tr><tr><td><code>occurred_at</code><span class=dv-req>required</span></td><td>ISO 8601</td><td>When it happened, like 2026-11-23T14:02:11Z.</td></tr><tr><td><code>user.id_hash</code><span class=dv-req>required</span></td><td>string</td><td>sha256(salt + user_id), hex. Use the per-account salt shown in your dashboard. Never send the raw user ID.</td></tr><tr><td><code>user.first_name</code><span class=dv-req>required</span></td><td>string</td><td>Customer first name.</td></tr><tr><td><code>user.last_name</code><span class=dv-req>required</span></td><td>string</td><td>Customer last name. Only the initial is shown by default.</td></tr><tr><td><code>user.display_name_format</code></td><td>string</td><td>full, first_initial (default, “First L.”), first_only or anonymous.</td></tr><tr><td><code>user.photo_url</code></td><td>string</td><td>HTTPS image, square, at least 128×128 px. Or send user.photo_base64 instead (JPEG or PNG).</td></tr><tr><td><code>user.ip</code></td><td>string</td><td>Masked IP only. IPv4 with the last block removed, like 123.123.123.xxx. IPv6 truncated to /48. Never send a full IP.</td></tr><tr><td><code>location.city / location.country_code</code></td><td>string</td><td>Optional. If missing, we derive an approximate city from the masked IP.</td></tr><tr><td><code>item.name / item.url / item.image_url / item.sku</code></td><td>string</td><td>What the event is about. item.name is used in the message.</td></tr><tr><td><code>value.amount / value.currency / value.show_value</code></td><td>number / string / boolean</td><td>Order value. Hidden unless show_value is true.</td></tr><tr><td><code>display.show / message_template / verb / ttl_minutes</code></td><td>object</td><td>Whether to show it, the text template (placeholders {first_name}, {city}, {verb}, {item_name}), the verb and how long it may be shown.</td></tr><tr><td><code>consent.consent_given</code><span class=dv-req>required</span></td><td>boolean</td><td>Must be true. Events without consent are rejected.</td></tr><tr><td><code>consent.consent_timestamp / consent_method</code></td><td>string</td><td>When and how consent was collected.</td></tr><tr><td><code>metadata</code></td><td>object</td><td>Up to 20 string keys for your own use. Never shown.</td></tr><tr><td><code>test</code></td><td>boolean</td><td>true to validate without displaying.</td></tr></tbody></table></div><h4>Errors</h4><ul class="dv-errs"><li><code>401 unauthorized</code> Missing or invalid API key. <strong>Every endpoint returns this today</strong>, until API keys go live.</li><li><code>403 plan_required</code> Your plan doesn’t include the API.</li><li><code>422 validation_failed</code> A field is missing or invalid.</li><li><code>429 rate_limited</code> Too many requests. Retry after the Retry-After header.</li></ul></div><div class="dv-ep-code"><div class="dv-code" data-dv-tabs=""><div class="dv-code-bar"><div role="tablist" aria-label="Language"><button type="button" role="tab" class="dv-tab is-on" aria-selected="true" data-tab="curl">curl</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="js">JavaScript</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="python">Python</button></div><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane" data-pane="curl"><pre class="dv-pre"><code class="lang-curl">curl -X POST 'https://trustreviews.io/api/v2/events' \
+  -H "Authorization: Bearer $TRUSTREVIEWS_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"event_name": "purchase", "event_id": "order_10482", "occurred_at": "2026-11-23T14:02:11Z", "user": {"id_hash": "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8", "first_name": "Sarah", "last_name": "Kent", "display_name_format": "first_initial", "photo_url": "https://cdn.yourshop.com/avatars/8812.jpg", "ip": "81.2.69.xxx"}, "location": {"city": "London", "country_code": "GB"}, "item": {"name": "Pro Plan", "url": "https://yourshop.com/pro", "image_url": "https://yourshop.com/img/pro.png", "sku": "PRO-12"}, "value": {"amount": 59.0, "currency": "GBP", "show_value": false}, "display": {"show": true, "message_template": "{first_name} from {city} {verb} {item_name}", "verb": "purchased", "ttl_minutes": 1440}, "consent": {"consent_given": true, "consent_timestamp": "2026-11-23T13:58:40Z", "consent_method": "checkout_checkbox"}, "metadata": {"plan_interval": "monthly"}, "test": false}'</code></pre></div><div class="dv-pane" data-pane="js" hidden><pre class="dv-pre"><code class="lang-js">const res = await fetch("https://trustreviews.io/api/v2/events", {
+  method: "POST",
+  headers: { "Authorization": `Bearer ${process.env.TRUSTREVIEWS_API_KEY}`, "Content-Type": "application/json" },
+  body: JSON.stringify({
+    "event_name": "purchase",
+    "event_id": "order_10482",
+    "occurred_at": "2026-11-23T14:02:11Z",
+    "user": {
+      "id_hash": "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8",
+      "first_name": "Sarah",
+      "last_name": "Kent",
+      "display_name_format": "first_initial",
+      "photo_url": "https://cdn.yourshop.com/avatars/8812.jpg",
+      "ip": "81.2.69.xxx"
+    },
+    "location": {
+      "city": "London",
+      "country_code": "GB"
+    },
+    "item": {
+      "name": "Pro Plan",
+      "url": "https://yourshop.com/pro",
+      "image_url": "https://yourshop.com/img/pro.png",
+      "sku": "PRO-12"
+    },
+    "value": {
+      "amount": 59.0,
+      "currency": "GBP",
+      "show_value": false
+    },
+    "display": {
+      "show": true,
+      "message_template": "{first_name} from {city} {verb} {item_name}",
+      "verb": "purchased",
+      "ttl_minutes": 1440
+    },
+    "consent": {
+      "consent_given": true,
+      "consent_timestamp": "2026-11-23T13:58:40Z",
+      "consent_method": "checkout_checkbox"
+    },
+    "metadata": {
+      "plan_interval": "monthly"
+    },
+    "test": false
+  })
+});
+const data = await res.json();</code></pre></div><div class="dv-pane" data-pane="python" hidden><pre class="dv-pre"><code class="lang-python">import os, requests
+
+res = requests.post(
+    "https://trustreviews.io/api/v2/events",
+    headers={"Authorization": f"Bearer {os.environ['TRUSTREVIEWS_API_KEY']}"},
+    json={"event_name": "purchase", "event_id": "order_10482", "occurred_at": "2026-11-23T14:02:11Z", "user": {"id_hash": "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8", "first_name": "Sarah", "last_name": "Kent", "display_name_format": "first_initial", "photo_url": "https://cdn.yourshop.com/avatars/8812.jpg", "ip": "81.2.69.xxx"}, "location": {"city": "London", "country_code": "GB"}, "item": {"name": "Pro Plan", "url": "https://yourshop.com/pro", "image_url": "https://yourshop.com/img/pro.png", "sku": "PRO-12"}, "value": {"amount": 59.0, "currency": "GBP", "show_value": False}, "display": {"show": True, "message_template": "{first_name} from {city} {verb} {item_name}", "verb": "purchased", "ttl_minutes": 1440}, "consent": {"consent_given": True, "consent_timestamp": "2026-11-23T13:58:40Z", "consent_method": "checkout_checkbox"}, "metadata": {"plan_interval": "monthly"}, "test": False},
+)
+print(res.status_code, res.json())</code></pre></div></div><div class="dv-resp"><div class="dv-code-bar"><span class="dv-resp-label">Example response · 202</span><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane"><pre class="dv-pre"><code class="lang-json">{
+  "id": "evt_01JD4X9K2QW",
+  "status": "accepted",
+  "created_at": "2026-11-23T14:02:12Z",
+  "verify_url": "https://trustreviews.io/verify/event/evt_01JD4X9K2QW",
+  "display_name": "Sarah K."
+}</code></pre></div></div><div class="dv-resp"><div class="dv-code-bar"><span class="dv-resp-label">Response today · 401</span><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane"><pre class="dv-pre"><code class="lang-json">{
+  "error": {
+    "code": "unauthorized",
+    "message": "Authentication failed. Provide a valid API key in the Authorization header.",
+    "status": 401
+  }
+}</code></pre></div></div></div></section><section class="dv-ep" id="post-events-batch"><div class="dv-ep-main"><h3>Send events in a batch</h3><p class="dv-line"><span class="dv-m dv-m-post">POST</span><code class="dv-path">/api/v2/events/batch</code><span class="dv-plan">Premium plan required</span></p><p>Sends several events in one request. Each event is validated on its own; the response lists results in the same order. See limits for the batch size.</p><h4>Body</h4><div class="dv-table-wrap"><table class="dv-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>events</code><span class=dv-req>required</span></td><td>Event[]</td><td>Array of event objects, same fields as POST /events.</td></tr></tbody></table></div><h4>Errors</h4><ul class="dv-errs"><li><code>401 unauthorized</code> Missing or invalid API key. <strong>Every endpoint returns this today</strong>, until API keys go live.</li><li><code>403 plan_required</code> Your plan doesn’t include the API.</li><li><code>422 validation_failed</code> A field is missing or invalid.</li><li><code>429 rate_limited</code> Too many requests. Retry after the Retry-After header.</li></ul></div><div class="dv-ep-code"><div class="dv-code" data-dv-tabs=""><div class="dv-code-bar"><div role="tablist" aria-label="Language"><button type="button" role="tab" class="dv-tab is-on" aria-selected="true" data-tab="curl">curl</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="js">JavaScript</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="python">Python</button></div><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane" data-pane="curl"><pre class="dv-pre"><code class="lang-curl">curl -X POST 'https://trustreviews.io/api/v2/events/batch' \
+  -H "Authorization: Bearer $TRUSTREVIEWS_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"events": [{"event_name": "purchase", "event_id": "order_10482", "occurred_at": "2026-11-23T14:02:11Z", "user": {"id_hash": "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8", "first_name": "Sarah", "last_name": "Kent", "display_name_format": "first_initial", "photo_url": "https://cdn.yourshop.com/avatars/8812.jpg", "ip": "81.2.69.xxx"}, "location": {"city": "London", "country_code": "GB"}, "item": {"name": "Pro Plan", "url": "https://yourshop.com/pro", "image_url": "https://yourshop.com/img/pro.png", "sku": "PRO-12"}, "value": {"amount": 59.0, "currency": "GBP", "show_value": false}, "display": {"show": true, "message_template": "{first_name} from {city} {verb} {item_name}", "verb": "purchased", "ttl_minutes": 1440}, "consent": {"consent_given": true, "consent_timestamp": "2026-11-23T13:58:40Z", "consent_method": "checkout_checkbox"}, "metadata": {"plan_interval": "monthly"}, "test": false}]}'</code></pre></div><div class="dv-pane" data-pane="js" hidden><pre class="dv-pre"><code class="lang-js">const res = await fetch("https://trustreviews.io/api/v2/events/batch", {
+  method: "POST",
+  headers: { "Authorization": `Bearer ${process.env.TRUSTREVIEWS_API_KEY}`, "Content-Type": "application/json" },
+  body: JSON.stringify({
+    "events": [
+      {
+        "event_name": "purchase",
+        "event_id": "order_10482",
+        "occurred_at": "2026-11-23T14:02:11Z",
+        "user": {
+          "id_hash": "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8",
+          "first_name": "Sarah",
+          "last_name": "Kent",
+          "display_name_format": "first_initial",
+          "photo_url": "https://cdn.yourshop.com/avatars/8812.jpg",
+          "ip": "81.2.69.xxx"
+        },
+        "location": {
+          "city": "London",
+          "country_code": "GB"
+        },
+        "item": {
+          "name": "Pro Plan",
+          "url": "https://yourshop.com/pro",
+          "image_url": "https://yourshop.com/img/pro.png",
+          "sku": "PRO-12"
+        },
+        "value": {
+          "amount": 59.0,
+          "currency": "GBP",
+          "show_value": false
+        },
+        "display": {
+          "show": true,
+          "message_template": "{first_name} from {city} {verb} {item_name}",
+          "verb": "purchased",
+          "ttl_minutes": 1440
+        },
+        "consent": {
+          "consent_given": true,
+          "consent_timestamp": "2026-11-23T13:58:40Z",
+          "consent_method": "checkout_checkbox"
+        },
+        "metadata": {
+          "plan_interval": "monthly"
+        },
+        "test": false
+      }
+    ]
+  })
+});
+const data = await res.json();</code></pre></div><div class="dv-pane" data-pane="python" hidden><pre class="dv-pre"><code class="lang-python">import os, requests
+
+res = requests.post(
+    "https://trustreviews.io/api/v2/events/batch",
+    headers={"Authorization": f"Bearer {os.environ['TRUSTREVIEWS_API_KEY']}"},
+    json={"events": [{"event_name": "purchase", "event_id": "order_10482", "occurred_at": "2026-11-23T14:02:11Z", "user": {"id_hash": "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8", "first_name": "Sarah", "last_name": "Kent", "display_name_format": "first_initial", "photo_url": "https://cdn.yourshop.com/avatars/8812.jpg", "ip": "81.2.69.xxx"}, "location": {"city": "London", "country_code": "GB"}, "item": {"name": "Pro Plan", "url": "https://yourshop.com/pro", "image_url": "https://yourshop.com/img/pro.png", "sku": "PRO-12"}, "value": {"amount": 59.0, "currency": "GBP", "show_value": False}, "display": {"show": True, "message_template": "{first_name} from {city} {verb} {item_name}", "verb": "purchased", "ttl_minutes": 1440}, "consent": {"consent_given": True, "consent_timestamp": "2026-11-23T13:58:40Z", "consent_method": "checkout_checkbox"}, "metadata": {"plan_interval": "monthly"}, "test": False}]},
+)
+print(res.status_code, res.json())</code></pre></div></div><div class="dv-resp"><div class="dv-code-bar"><span class="dv-resp-label">Example response · 202</span><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane"><pre class="dv-pre"><code class="lang-json">{
+  "results": [
+    {
+      "id": "evt_01JD4X9K2QW",
+      "status": "accepted",
+      "created_at": "2026-11-23T14:02:12Z",
+      "verify_url": "https://trustreviews.io/verify/event/evt_01JD4X9K2QW",
+      "display_name": "Sarah K."
+    }
+  ]
+}</code></pre></div></div><div class="dv-resp"><div class="dv-code-bar"><span class="dv-resp-label">Response today · 401</span><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane"><pre class="dv-pre"><code class="lang-json">{
+  "error": {
+    "code": "unauthorized",
+    "message": "Authentication failed. Provide a valid API key in the Authorization header.",
+    "status": 401
+  }
+}</code></pre></div></div></div></section><section class="dv-ep" id="get-events"><div class="dv-ep-main"><h3>List events</h3><p class="dv-line"><span class="dv-m dv-m-get">GET</span><code class="dv-path">/api/v2/events</code><span class="dv-plan">Premium plan required</span></p><p>Lists events you have sent, with their screening and display status.</p><h4>Query parameters</h4><div class="dv-table-wrap"><table class="dv-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>event_name</code></td><td>string</td><td>Filter by name.</td></tr><tr><td><code>status</code></td><td>string</td><td>accepted, queued, displayed, held or rejected.</td></tr><tr><td><code>limit</code></td><td>integer</td><td>1–100.</td></tr><tr><td><code>cursor</code></td><td>string</td><td>Pagination cursor.</td></tr></tbody></table></div><h4>Errors</h4><ul class="dv-errs"><li><code>401 unauthorized</code> Missing or invalid API key. <strong>Every endpoint returns this today</strong>, until API keys go live.</li><li><code>403 plan_required</code> Your plan doesn’t include the API.</li><li><code>422 validation_failed</code> A field is missing or invalid.</li><li><code>429 rate_limited</code> Too many requests. Retry after the Retry-After header.</li></ul></div><div class="dv-ep-code"><div class="dv-code" data-dv-tabs=""><div class="dv-code-bar"><div role="tablist" aria-label="Language"><button type="button" role="tab" class="dv-tab is-on" aria-selected="true" data-tab="curl">curl</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="js">JavaScript</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="python">Python</button></div><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane" data-pane="curl"><pre class="dv-pre"><code class="lang-curl">curl -X GET 'https://trustreviews.io/api/v2/events' \
+  -H "Authorization: Bearer $TRUSTREVIEWS_API_KEY"</code></pre></div><div class="dv-pane" data-pane="js" hidden><pre class="dv-pre"><code class="lang-js">const res = await fetch("https://trustreviews.io/api/v2/events", {
+  method: "GET",
+  headers: { "Authorization": `Bearer ${process.env.TRUSTREVIEWS_API_KEY}` }
+});
+const data = await res.json();</code></pre></div><div class="dv-pane" data-pane="python" hidden><pre class="dv-pre"><code class="lang-python">import os, requests
+
+res = requests.get(
+    "https://trustreviews.io/api/v2/events",
+    headers={"Authorization": f"Bearer {os.environ['TRUSTREVIEWS_API_KEY']}"},
+)
+print(res.status_code, res.json())</code></pre></div></div><div class="dv-resp"><div class="dv-code-bar"><span class="dv-resp-label">Example response · 200</span><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane"><pre class="dv-pre"><code class="lang-json">{
+  "data": [
+    {
+      "id": "evt_01JD4X9K2QW",
+      "event_name": "purchase",
+      "status": "displayed",
+      "display_name": "Sarah K.",
+      "trustevent": "passed",
+      "verify_url": "https://trustreviews.io/verify/event/evt_01JD4X9K2QW"
+    }
+  ],
+  "next_cursor": null,
+  "has_more": false
+}</code></pre></div></div><div class="dv-resp"><div class="dv-code-bar"><span class="dv-resp-label">Response today · 401</span><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane"><pre class="dv-pre"><code class="lang-json">{
+  "error": {
+    "code": "unauthorized",
+    "message": "Authentication failed. Provide a valid API key in the Authorization header.",
+    "status": 401
+  }
+}</code></pre></div></div></div></section><section class="dv-ep" id="get-events-id"><div class="dv-ep-main"><h3>Get an event</h3><p class="dv-line"><span class="dv-m dv-m-get">GET</span><code class="dv-path">/api/v2/events/{id}</code><span class="dv-plan">Premium plan required</span></p><p>Returns one event.</p><h4>Path parameters</h4><div class="dv-table-wrap"><table class="dv-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code><span class=dv-req>required</span></td><td>string</td><td>Event ID.</td></tr></tbody></table></div><h4>Errors</h4><ul class="dv-errs"><li><code>401 unauthorized</code> Missing or invalid API key. <strong>Every endpoint returns this today</strong>, until API keys go live.</li><li><code>403 plan_required</code> Your plan doesn’t include the API.</li><li><code>422 validation_failed</code> A field is missing or invalid.</li><li><code>429 rate_limited</code> Too many requests. Retry after the Retry-After header.</li></ul></div><div class="dv-ep-code"><div class="dv-code" data-dv-tabs=""><div class="dv-code-bar"><div role="tablist" aria-label="Language"><button type="button" role="tab" class="dv-tab is-on" aria-selected="true" data-tab="curl">curl</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="js">JavaScript</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="python">Python</button></div><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane" data-pane="curl"><pre class="dv-pre"><code class="lang-curl">curl -X GET 'https://trustreviews.io/api/v2/events/evt_01JD4X9K2QW' \
+  -H "Authorization: Bearer $TRUSTREVIEWS_API_KEY"</code></pre></div><div class="dv-pane" data-pane="js" hidden><pre class="dv-pre"><code class="lang-js">const res = await fetch("https://trustreviews.io/api/v2/events/evt_01JD4X9K2QW", {
+  method: "GET",
+  headers: { "Authorization": `Bearer ${process.env.TRUSTREVIEWS_API_KEY}` }
+});
+const data = await res.json();</code></pre></div><div class="dv-pane" data-pane="python" hidden><pre class="dv-pre"><code class="lang-python">import os, requests
+
+res = requests.get(
+    "https://trustreviews.io/api/v2/events/evt_01JD4X9K2QW",
+    headers={"Authorization": f"Bearer {os.environ['TRUSTREVIEWS_API_KEY']}"},
+)
+print(res.status_code, res.json())</code></pre></div></div><div class="dv-resp"><div class="dv-code-bar"><span class="dv-resp-label">Example response · 200</span><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane"><pre class="dv-pre"><code class="lang-json">{
+  "id": "evt_01JD4X9K2QW",
+  "status": "displayed",
+  "created_at": "2026-11-23T14:02:12Z",
+  "verify_url": "https://trustreviews.io/verify/event/evt_01JD4X9K2QW",
+  "display_name": "Sarah K.",
+  "trustevent": "passed"
+}</code></pre></div></div><div class="dv-resp"><div class="dv-code-bar"><span class="dv-resp-label">Response today · 401</span><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane"><pre class="dv-pre"><code class="lang-json">{
+  "error": {
+    "code": "unauthorized",
+    "message": "Authentication failed. Provide a valid API key in the Authorization header.",
+    "status": 401
+  }
+}</code></pre></div></div></div></section><section class="dv-ep" id="delete-events-id"><div class="dv-ep-main"><h3>Delete an event</h3><p class="dv-line"><span class="dv-m dv-m-delete">DELETE</span><code class="dv-path">/api/v2/events/{id}</code><span class="dv-plan">Premium plan required</span></p><p>Removes an event and stops showing it, for example after a GDPR erasure request. Its verify page then shows “Event not found”.</p><h4>Path parameters</h4><div class="dv-table-wrap"><table class="dv-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code><span class=dv-req>required</span></td><td>string</td><td>Event ID.</td></tr></tbody></table></div><h4>Errors</h4><ul class="dv-errs"><li><code>401 unauthorized</code> Missing or invalid API key. <strong>Every endpoint returns this today</strong>, until API keys go live.</li><li><code>403 plan_required</code> Your plan doesn’t include the API.</li><li><code>422 validation_failed</code> A field is missing or invalid.</li><li><code>429 rate_limited</code> Too many requests. Retry after the Retry-After header.</li></ul></div><div class="dv-ep-code"><div class="dv-code" data-dv-tabs=""><div class="dv-code-bar"><div role="tablist" aria-label="Language"><button type="button" role="tab" class="dv-tab is-on" aria-selected="true" data-tab="curl">curl</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="js">JavaScript</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="python">Python</button></div><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane" data-pane="curl"><pre class="dv-pre"><code class="lang-curl">curl -X DELETE 'https://trustreviews.io/api/v2/events/evt_01JD4X9K2QW' \
+  -H "Authorization: Bearer $TRUSTREVIEWS_API_KEY"</code></pre></div><div class="dv-pane" data-pane="js" hidden><pre class="dv-pre"><code class="lang-js">const res = await fetch("https://trustreviews.io/api/v2/events/evt_01JD4X9K2QW", {
+  method: "DELETE",
+  headers: { "Authorization": `Bearer ${process.env.TRUSTREVIEWS_API_KEY}` }
+});
+const data = await res.json();</code></pre></div><div class="dv-pane" data-pane="python" hidden><pre class="dv-pre"><code class="lang-python">import os, requests
+
+res = requests.delete(
+    "https://trustreviews.io/api/v2/events/evt_01JD4X9K2QW",
+    headers={"Authorization": f"Bearer {os.environ['TRUSTREVIEWS_API_KEY']}"},
+)
+print(res.status_code, res.json())</code></pre></div></div><div class="dv-resp"><div class="dv-code-bar"><span class="dv-resp-label">Example response · 200</span><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane"><pre class="dv-pre"><code class="lang-json">{
+  "id": "evt_01JD4X9K2QW",
+  "deleted": true
+}</code></pre></div></div><div class="dv-resp"><div class="dv-code-bar"><span class="dv-resp-label">Response today · 401</span><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane"><pre class="dv-pre"><code class="lang-json">{
+  "error": {
+    "code": "unauthorized",
+    "message": "Authentication failed. Provide a valid API key in the Authorization header.",
+    "status": 401
+  }
+}</code></pre></div></div></div></section><section class="dv-ep" id="delete-events-by-user-id-hash"><div class="dv-ep-main"><h3>Delete all events for a customer</h3><p class="dv-line"><span class="dv-m dv-m-delete">DELETE</span><code class="dv-path">/api/v2/events/by-user/{id_hash}</code><span class="dv-plan">Premium plan required</span></p><p>Erases every event for one customer, identified by the same id_hash you sent.</p><h4>Path parameters</h4><div class="dv-table-wrap"><table class="dv-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>id_hash</code><span class=dv-req>required</span></td><td>string</td><td>sha256(salt + user_id).</td></tr></tbody></table></div><h4>Errors</h4><ul class="dv-errs"><li><code>401 unauthorized</code> Missing or invalid API key. <strong>Every endpoint returns this today</strong>, until API keys go live.</li><li><code>403 plan_required</code> Your plan doesn’t include the API.</li><li><code>422 validation_failed</code> A field is missing or invalid.</li><li><code>429 rate_limited</code> Too many requests. Retry after the Retry-After header.</li></ul></div><div class="dv-ep-code"><div class="dv-code" data-dv-tabs=""><div class="dv-code-bar"><div role="tablist" aria-label="Language"><button type="button" role="tab" class="dv-tab is-on" aria-selected="true" data-tab="curl">curl</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="js">JavaScript</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="python">Python</button></div><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane" data-pane="curl"><pre class="dv-pre"><code class="lang-curl">curl -X DELETE 'https://trustreviews.io/api/v2/events/by-user/5e8848…42d8' \
+  -H "Authorization: Bearer $TRUSTREVIEWS_API_KEY"</code></pre></div><div class="dv-pane" data-pane="js" hidden><pre class="dv-pre"><code class="lang-js">const res = await fetch("https://trustreviews.io/api/v2/events/by-user/5e8848…42d8", {
+  method: "DELETE",
+  headers: { "Authorization": `Bearer ${process.env.TRUSTREVIEWS_API_KEY}` }
+});
+const data = await res.json();</code></pre></div><div class="dv-pane" data-pane="python" hidden><pre class="dv-pre"><code class="lang-python">import os, requests
+
+res = requests.delete(
+    "https://trustreviews.io/api/v2/events/by-user/5e8848…42d8",
+    headers={"Authorization": f"Bearer {os.environ['TRUSTREVIEWS_API_KEY']}"},
+)
+print(res.status_code, res.json())</code></pre></div></div><div class="dv-resp"><div class="dv-code-bar"><span class="dv-resp-label">Example response · 200</span><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane"><pre class="dv-pre"><code class="lang-json">{
+  "id_hash": "5e8848…42d8",
+  "deleted": 14
+}</code></pre></div></div><div class="dv-resp"><div class="dv-code-bar"><span class="dv-resp-label">Response today · 401</span><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane"><pre class="dv-pre"><code class="lang-json">{
+  "error": {
+    "code": "unauthorized",
+    "message": "Authentication failed. Provide a valid API key in the Authorization header.",
+    "status": 401
+  }
+}</code></pre></div></div></div></section><section class="dv-ep" id="get-events-settings"><div class="dv-ep-main"><h3>Get notice settings</h3><p class="dv-line"><span class="dv-m dv-m-get">GET</span><code class="dv-path">/api/v2/events/settings</code><span class="dv-plan">Premium plan required</span></p><p>Returns how notices appear on your site.</p><h4>Errors</h4><ul class="dv-errs"><li><code>401 unauthorized</code> Missing or invalid API key. <strong>Every endpoint returns this today</strong>, until API keys go live.</li><li><code>403 plan_required</code> Your plan doesn’t include the API.</li><li><code>422 validation_failed</code> A field is missing or invalid.</li><li><code>429 rate_limited</code> Too many requests. Retry after the Retry-After header.</li></ul></div><div class="dv-ep-code"><div class="dv-code" data-dv-tabs=""><div class="dv-code-bar"><div role="tablist" aria-label="Language"><button type="button" role="tab" class="dv-tab is-on" aria-selected="true" data-tab="curl">curl</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="js">JavaScript</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="python">Python</button></div><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane" data-pane="curl"><pre class="dv-pre"><code class="lang-curl">curl -X GET 'https://trustreviews.io/api/v2/events/settings' \
+  -H "Authorization: Bearer $TRUSTREVIEWS_API_KEY"</code></pre></div><div class="dv-pane" data-pane="js" hidden><pre class="dv-pre"><code class="lang-js">const res = await fetch("https://trustreviews.io/api/v2/events/settings", {
+  method: "GET",
+  headers: { "Authorization": `Bearer ${process.env.TRUSTREVIEWS_API_KEY}` }
+});
+const data = await res.json();</code></pre></div><div class="dv-pane" data-pane="python" hidden><pre class="dv-pre"><code class="lang-python">import os, requests
+
+res = requests.get(
+    "https://trustreviews.io/api/v2/events/settings",
+    headers={"Authorization": f"Bearer {os.environ['TRUSTREVIEWS_API_KEY']}"},
+)
+print(res.status_code, res.json())</code></pre></div></div><div class="dv-resp"><div class="dv-code-bar"><span class="dv-resp-label">Example response · 200</span><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane"><pre class="dv-pre"><code class="lang-json">{
+  "position": "bottom-left",
+  "theme": "light",
+  "frequency_seconds": 12,
+  "max_per_session": 5,
+  "event_names": [
+    "purchase",
+    "booking"
+  ]
+}</code></pre></div></div><div class="dv-resp"><div class="dv-code-bar"><span class="dv-resp-label">Response today · 401</span><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane"><pre class="dv-pre"><code class="lang-json">{
+  "error": {
+    "code": "unauthorized",
+    "message": "Authentication failed. Provide a valid API key in the Authorization header.",
+    "status": 401
+  }
+}</code></pre></div></div></div></section><section class="dv-ep" id="patch-events-settings"><div class="dv-ep-main"><h3>Update notice settings</h3><p class="dv-line"><span class="dv-m dv-m-patch">PATCH</span><code class="dv-path">/api/v2/events/settings</code><span class="dv-plan">Premium plan required</span></p><p>Changes how notices appear. Send only the fields you want to change.</p><h4>Body</h4><div class="dv-table-wrap"><table class="dv-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>position</code></td><td>string</td><td>bottom-left (default) or bottom-right.</td></tr><tr><td><code>theme</code></td><td>string</td><td>light or dark.</td></tr><tr><td><code>frequency_seconds</code></td><td>integer</td><td>Gap between notices.</td></tr><tr><td><code>max_per_session</code></td><td>integer</td><td>Most notices one visitor sees per session.</td></tr><tr><td><code>event_names</code></td><td>string[]</td><td>Which event names to show.</td></tr></tbody></table></div><h4>Errors</h4><ul class="dv-errs"><li><code>401 unauthorized</code> Missing or invalid API key. <strong>Every endpoint returns this today</strong>, until API keys go live.</li><li><code>403 plan_required</code> Your plan doesn’t include the API.</li><li><code>422 validation_failed</code> A field is missing or invalid.</li><li><code>429 rate_limited</code> Too many requests. Retry after the Retry-After header.</li></ul></div><div class="dv-ep-code"><div class="dv-code" data-dv-tabs=""><div class="dv-code-bar"><div role="tablist" aria-label="Language"><button type="button" role="tab" class="dv-tab is-on" aria-selected="true" data-tab="curl">curl</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="js">JavaScript</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="python">Python</button></div><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane" data-pane="curl"><pre class="dv-pre"><code class="lang-curl">curl -X PATCH 'https://trustreviews.io/api/v2/events/settings' \
+  -H "Authorization: Bearer $TRUSTREVIEWS_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"max_per_session": 3}'</code></pre></div><div class="dv-pane" data-pane="js" hidden><pre class="dv-pre"><code class="lang-js">const res = await fetch("https://trustreviews.io/api/v2/events/settings", {
+  method: "PATCH",
+  headers: { "Authorization": `Bearer ${process.env.TRUSTREVIEWS_API_KEY}`, "Content-Type": "application/json" },
+  body: JSON.stringify({
+    "max_per_session": 3
+  })
+});
+const data = await res.json();</code></pre></div><div class="dv-pane" data-pane="python" hidden><pre class="dv-pre"><code class="lang-python">import os, requests
+
+res = requests.patch(
+    "https://trustreviews.io/api/v2/events/settings",
+    headers={"Authorization": f"Bearer {os.environ['TRUSTREVIEWS_API_KEY']}"},
+    json={"max_per_session": 3},
+)
+print(res.status_code, res.json())</code></pre></div></div><div class="dv-resp"><div class="dv-code-bar"><span class="dv-resp-label">Example response · 200</span><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane"><pre class="dv-pre"><code class="lang-json">{
+  "position": "bottom-left",
+  "theme": "light",
+  "frequency_seconds": 12,
+  "max_per_session": 3,
+  "event_names": [
+    "purchase",
+    "booking"
+  ]
+}</code></pre></div></div><div class="dv-resp"><div class="dv-code-bar"><span class="dv-resp-label">Response today · 401</span><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane"><pre class="dv-pre"><code class="lang-json">{
+  "error": {
+    "code": "unauthorized",
+    "message": "Authentication failed. Provide a valid API key in the Authorization header.",
+    "status": 401
+  }
+}</code></pre></div></div></div></section></div><div class="dv-group" id="group-verify"><h2 class="dv-group-h">Event verification (public)</h2><section class="dv-ep" id="verify"><div class="dv-ep-main"><h3>Public verify page</h3><p class="dv-line"><span class="dv-m dv-m-get">GET</span><code class="dv-path">/verify/event/{event_id}</code><span class="dv-plan">Public, no key</span></p><p>Every accepted event gets a public page on our domain at https://trustreviews.io/verify/event/{event_id}. It shows the business, the event, the item, the time, the display name (First L.) and an approximate location. The IP address is never shown. Unknown or deleted events show “Event not found” with HTTP 404. This page needs no API key. See the sample at /verify/event/example.</p><h4>Path parameters</h4><div class="dv-table-wrap"><table class="dv-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>event_id</code><span class=dv-req>required</span></td><td>string</td><td>The id returned when the event was sent.</td></tr></tbody></table></div><h4>Responses</h4><ul class="dv-errs"><li><code>200</code> HTML page with the event details. <a href="verify/event/example">Open the sample</a></li><li><code>404</code> “Event not found” for unknown or deleted events.</li></ul></div><div class="dv-ep-code"><div class="dv-code" data-dv-tabs=""><div class="dv-code-bar"><div role="tablist" aria-label="Language"><button type="button" role="tab" class="dv-tab is-on" aria-selected="true" data-tab="curl">curl</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="js">JavaScript</button><button type="button" role="tab" class="dv-tab" aria-selected="false" data-tab="python">Python</button></div><button type="button" class="dv-copy" data-copy="">Copy</button></div><div class="dv-pane" data-pane="curl"><pre class="dv-pre"><code class="lang-curl">curl -X GET 'https://trustreviews.io/verify/event/example'</code></pre></div><div class="dv-pane" data-pane="js" hidden><pre class="dv-pre"><code class="lang-js">const res = await fetch("https://trustreviews.io/verify/event/example", {
+  method: "GET",
+  headers: {  }
+});
+const data = await res.json();</code></pre></div><div class="dv-pane" data-pane="python" hidden><pre class="dv-pre"><code class="lang-python">import os, requests
+
+res = requests.get(
+    "https://trustreviews.io/verify/event/example",
+)
+print(res.status_code, res.json())</code></pre></div></div></div></section></div></div></div></main>
+<footer class="colophon"><div class="wrap">
+<div class="foot-top">
+<div class="foot-brand">
+<a aria-label="TrustReviews.io home" class="brand" href="index.html">
+<img alt="" class="brand-mark" height="25" src="assets/brand/logo-dark.svg" width="34"/>
+<span class="brand-name">TrustReviews<span class="brand-tld">.io</span></span>
+</a>
+<p class="foot-tag">In a world of AI, trust matters the most. Know who's behind the review.</p>
+</div>
+<div class="foot-grid">
+<nav aria-label="About"><h2>About</h2><a href="about.html">About us</a><a href="support.html">Customer support</a><a href="support.html#contact">Contact us</a><a href="contact.html">Office address</a><a href="index.html#how">How TrustReviews works</a></nav>
+<nav aria-label="Read"><h2>Read</h2><a href="index.html">For you</a><a href="reviews.html">Total Car Check</a><a href="monzo.html">Monzo</a><a href="tesco.html">Tesco</a></nav>
+<nav aria-label="Businesses"><h2>Businesses</h2><a href="businesses.html">For businesses</a><a href="pricing.html">Plans and pricing</a><a href="businesses.html#demo">Request a walkthrough</a><a href="developers.html">Developers</a><a href="developers/api.html">API reference</a></nav>
+<div><h2>Registered in</h2><p>United Kingdom</p></div>
+</div>
+</div>
+<p class="foot-note">TRUSTREVIEWS LTD, company number 13324217. Registered office: International House, The Mclaren Building, 46 The Priory Queensway, Birmingham, United Kingdom, B4 7LR.</p>
+<div class="foot-bottom">
+<p class="foot-copy">© 2026 TRUSTREVIEWS LTD. All rights reserved.</p>
+<nav aria-label="Legal" class="foot-legal"><a href="privacy.html">Privacy</a><a href="#cookie-settings" data-cc-settings>Cookie settings</a><a href="terms.html">Terms</a><a href="about.html">About</a><a href="https://find-and-update.company-information.service.gov.uk/company/13324217">Companies House</a></nav>
+</div>
+</div></footer>
+<script src="assets/site.js?v=202611241622"></script><script src="assets/auth-modal.js?v=202611241622"></script><script src="assets/forms.js?v=202611241622"></script><script src="assets/write-review.js?v=202611241622"></script>
+<script src="assets/dev.js?v=202611241622"></script><script defer src="/assets/cookieconsent/cookieconsent.umd.js?v=202611241622"></script><script defer src="/assets/cookieconsent/cc-config.js?v=202611241622"></script></body>
+</html>
